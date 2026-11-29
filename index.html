@@ -22,7 +22,7 @@
  --ease:cubic-bezier(.22,.8,.2,1);--pad:clamp(20px,4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.65 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-variant-emoji:text;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
@@ -82,7 +82,7 @@ header.k{background:rgba(246,242,235,.84);backdrop-filter:blur(14px) saturate(1.
 .vk img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .vk:hover img{transform:scale(1.05)}
 .vk small{display:block;margin-top:10px;font:500 10px "Inter Tight";letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.vk b{display:flex;justify-content:space-between;gap:10px;font:400 clamp(16px,1.3vw,19px)/1.2 "Instrument Serif",serif;margin-top:6px}
+.vk b{display:flex;justify-content:space-between;gap:10px;font:500 clamp(14.5px,1.05vw,16px)/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em;margin-top:6px}
 .vk b i{font:normal 15px "Inter Tight";transition:transform .4s var(--ease)}.vk:hover b i{transform:translate(3px,-3px)}.ak{border-block:1px solid var(--line);overflow:hidden;padding:24px 0;background:var(--bg2)}
 .ak div{display:flex;width:max-content;animation:akk 46s linear infinite}
 .ak span{font:italic 400 clamp(26px,2.6vw,38px) "Instrument Serif",serif;color:var(--ink2);padding-right:68px;white-space:nowrap;display:flex;align-items:center;gap:68px}
@@ -139,7 +139,7 @@ header.k{background:rgba(246,242,235,.84);backdrop-filter:blur(14px) saturate(1.
 .sat{display:grid;grid-template-columns:72px 1.3fr 1fr 150px 40px;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
 .sat:hover{padding-left:16px}
 .sat .no{font:400 13px "Inter Tight";color:var(--mute);letter-spacing:.08em}
-.sat h3{font:400 clamp(22px,2vw,30px)/1.15 "Instrument Serif",serif;letter-spacing:0}
+.sat h3{font:500 clamp(17px,1.35vw,20px)/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em}
 .sat h3 small{display:none}
 .sat p{font-size:14.5px;color:var(--mute);line-height:1.5}
 .sat .kt{font:500 10.5px "Inter Tight";letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
@@ -216,7 +216,7 @@ details p{color:var(--ink2);padding:0 0 30px;max-width:620px}
  .on{min-height:0}.on figure{aspect-ratio:1}.on dl{margin-top:36px}
  .sat{grid-template-columns:76px 1fr 40px;gap:16px;padding:16px 0}.sat:hover{padding-left:0}
  .sat p,.sat .no{display:none}.sat .kc{display:block;width:76px;height:76px;border-radius:4px;overflow:hidden}.sat .kc img{width:100%;height:100%;object-fit:cover}
- .sat h3{font-size:20px}.sat h3 small{display:block;font:500 10px "Inter Tight";letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+ .sat h3{font-size:16px;line-height:1.3}.sat h3 small{display:block;font:500 10px "Inter Tight";letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
  .ss>div:first-child{position:static}
  .ayak{grid-template-columns:1fr 1fr}.ayak>div:first-child{grid-column:1/-1}
  .ad-dg{display:flex;position:fixed;z-index:40;left:14px;right:14px;bottom:14px;height:56px;border-radius:999px;background:var(--forest);color:var(--bg);align-items:center;justify-content:space-between;padding:0 8px 0 26px;font:500 14px "Inter Tight";box-shadow:0 18px 40px rgba(20,30,20,.3);transform:translateY(150%);transition:transform .5s var(--ease)}
@@ -226,7 +226,7 @@ details p{color:var(--ink2);padding:0 0 30px;max-width:620px}
  .logo b{font-size:15px;letter-spacing:.28em;margin-right:0}.logo .v{width:32px;height:32px;font-size:20px}.mn .dg{height:40px;padding:0 16px;font-size:12px}
  .gr h1{font-size:clamp(50px,15vw,66px)}
  .gr .acik-m{grid-template-columns:1fr;gap:10px}
- .vit-iz{grid-template-columns:1fr 1fr;gap:18px 12px}.vk b{font-size:16px}.vk b i{display:none}.gr .foto{display:none}
+ .vit-iz{grid-template-columns:1fr 1fr;gap:18px 12px}.vk b{font-size:14.5px}.vk b i{display:none}.gr .foto{display:none}
  .genis{aspect-ratio:4/3}
  .gr .dgs{flex-direction:column}.gr .dgs .dg{width:100%;justify-content:center}
  .adm{grid-template-columns:1fr}.adm div{border-right:0!important;margin:0!important;border-top:1px solid var(--line)}.adm div:first-child{border-top:0}
@@ -242,7 +242,7 @@ details p{color:var(--ink2);padding:0 0 30px;max-width:620px}
 <header id="ust"><div class="kap mn">
  <nav class="sol"><a class="ln" href="#koleksiyon">Shop</a><a class="ln" href="#icerik">Inside</a><a class="ln" href="#ozellik">Why us</a><a class="ln" href="#sss">FAQ</a></nav>
  <a class="logo" href="#" aria-label="Velmorine home"><span class="v">V</span><b>VELMORINE</b></a>
- <nav class="sag"><a class="ln" href="https://www.instagram.com/velmorinestudio" target="_blank" rel="noopener">Instagram</a><a class="dg" href="https://www.etsy.com/shop/Velmorine" target="_blank" rel="noopener">Etsy shop <i>↗</i></a></nav>
+ <nav class="sag"><a class="ln" href="https://www.instagram.com/velmorinestudio" target="_blank" rel="noopener">Instagram</a><a class="dg" href="https://www.etsy.com/shop/Velmorine" target="_blank" rel="noopener">Etsy shop <i>↗&#xFE0E;</i></a></nav>
 </div></header>
 
 <main>
@@ -257,10 +257,10 @@ details p{color:var(--ink2);padding:0 0 30px;max-width:620px}
  <div class="vit">
   <div class="vit-ust"><span class="etk">Start here</span><a class="ln" href="#koleksiyon">View all 21 →</a></div>
   <div class="vit-iz">
-   <a class="vk gor" href="https://www.etsy.com/listing/4626766838" target="_blank" rel="noopener"><div class="f"><img src="4626766838.jpg" alt="2027 Planner Bundle" width="794" height="794"></div><small>2027 · Bundle</small><b>2027 Planner Bundle <i>↗</i></b></a>
-   <a class="vk gor d1" href="https://www.etsy.com/listing/4625648361" target="_blank" rel="noopener"><div class="f"><img src="4625648361.jpg" alt="2027 Digital Planner" width="794" height="794"></div><small>2027 · Tablet</small><b>2027 Digital Planner <i>↗</i></b></a>
-   <a class="vk gor d2" href="https://www.etsy.com/listing/4624982443" target="_blank" rel="noopener"><div class="f"><img src="4624982443.jpg" alt="2027 Budget Spreadsheet" width="794" height="794"></div><small>Budget · Sheets</small><b>2027 Budget Spreadsheet <i>↗</i></b></a>
-   <a class="vk gor d3" href="https://www.etsy.com/listing/4625505194" target="_blank" rel="noopener"><div class="f"><img src="4625505194.jpg" alt="ADHD Digital Planner" width="794" height="794"></div><small>Undated · ADHD</small><b>ADHD Digital Planner <i>↗</i></b></a>
+   <a class="vk gor" href="https://www.etsy.com/listing/4626766838" target="_blank" rel="noopener"><div class="f"><img src="4626766838.jpg" alt="2027 Planner Bundle" width="794" height="794"></div><small>2027 · Bundle</small><b>2027 Planner Bundle <i>↗&#xFE0E;</i></b></a>
+   <a class="vk gor d1" href="https://www.etsy.com/listing/4625648361" target="_blank" rel="noopener"><div class="f"><img src="4625648361.jpg" alt="2027 Digital Planner" width="794" height="794"></div><small>2027 · Tablet</small><b>2027 Digital Planner <i>↗&#xFE0E;</i></b></a>
+   <a class="vk gor d2" href="https://www.etsy.com/listing/4624982443" target="_blank" rel="noopener"><div class="f"><img src="4624982443.jpg" alt="2027 Budget Spreadsheet" width="794" height="794"></div><small>Budget · Sheets</small><b>2027 Budget Spreadsheet <i>↗&#xFE0E;</i></b></a>
+   <a class="vk gor d3" href="https://www.etsy.com/listing/4625505194" target="_blank" rel="noopener"><div class="f"><img src="4625505194.jpg" alt="ADHD Digital Planner" width="794" height="794"></div><small>Undated · ADHD</small><b>ADHD Digital Planner <i>↗&#xFE0E;</i></b></a>
   </div>
  </div>
 </div></section>
@@ -291,7 +291,7 @@ details p{color:var(--ink2);padding:0 0 30px;max-width:620px}
    <h2>The 2027 <span class="it">Planner</span> Bundle</h2>
    <p>A digital planner, a goal &amp; habit planner and a budget planner, designed to work together for the whole year.</p>
    <dl><div><dt>3</dt><dd>planners in one</dd></div><div><dt>1,309</dt><dd>linked pages</dd></div><div><dt>2</dt><dd>apps: Goodnotes &amp; Notability</dd></div></dl>
-   <a class="dg krem" href="https://www.etsy.com/listing/4626766838" target="_blank" rel="noopener">View on Etsy <i>↗</i></a>
+   <a class="dg krem" href="https://www.etsy.com/listing/4626766838" target="_blank" rel="noopener">View on Etsy <i>↗&#xFE0E;</i></a>
   </div>
  </article>
 </div></section>
@@ -359,7 +359,7 @@ details p{color:var(--ink2);padding:0 0 30px;max-width:620px}
  <div class="kap">
   <span class="etk gor" style="color:#a9b5a6">Start today</span>
   <h2 class="gor" style="margin-top:28px">Your calmer<br><span class="it">year</span> starts here.</h2>
-  <div class="sat2 gor"><p>Every planner is waiting in our Etsy shop, with 50% off until December 11.</p><a class="dg krem" href="https://www.etsy.com/shop/Velmorine" target="_blank" rel="noopener">Shop on Etsy <i>↗</i></a></div>
+  <div class="sat2 gor"><p>Every planner is waiting in our Etsy shop, with 50% off until December 11.</p><a class="dg krem" href="https://www.etsy.com/shop/Velmorine" target="_blank" rel="noopener">Shop on Etsy <i>↗&#xFE0E;</i></a></div>
   <div class="ayak">
    <div><a class="logo" href="#"><span class="v">V</span><b>VELMORINE</b></a><p style="margin-top:20px;max-width:300px">Calm, hyperlinked digital planners, journals and budget sheets.</p></div>
    <div><h4>Shop</h4><ul><li><a class="ln" href="#koleksiyon">All products</a></li><li><a class="ln" href="https://www.etsy.com/listing/4626766838" target="_blank" rel="noopener">2027 Bundle</a></li><li><a class="ln" href="https://www.etsy.com/shop/Velmorine" target="_blank" rel="noopener">Etsy shop</a></li></ul></div>
@@ -371,7 +371,7 @@ details p{color:var(--ink2);padding:0 0 30px;max-width:620px}
  <div class="dev" aria-hidden="true">VELMORINE</div>
 </footer>
 
-<a class="ad-dg" id="addg" href="https://www.etsy.com/shop/Velmorine" target="_blank" rel="noopener">Shop on Etsy · 50% off<span>↗</span></a>
+<a class="ad-dg" id="addg" href="https://www.etsy.com/shop/Velmorine" target="_blank" rel="noopener">Shop on Etsy · 50% off<span>↗&#xFE0E;</span></a>
 <div class="onz" id="onz"><img alt="" id="onzi"></div>
 
 <script>
@@ -401,7 +401,7 @@ const U=[
 const dz=document.getElementById("dz"),fl=document.getElementById("fl");
 const say=k=>k==="all"?U.length:U.filter(u=>u[3].split(" ").includes(k)).length;
 fl.innerHTML=[["all","All"],...Object.entries(K)].map(([k,t],i)=>`<button class="${i?"":"a"}" data-k="${k}">${t}<sup>${say(k)}</sup></button>`).join("");
-dz.innerHTML=U.map(([id,t,d,k],i)=>{const c=K[k.split(" ")[0]];return `<a class="sat" data-k="${k}" data-id="${id}" href="https://www.etsy.com/listing/${id}" target="_blank" rel="noopener"><span class="no">${String(i+1).padStart(2,"0")}</span><span class="kc"><img src="${id}.jpg" alt="" loading="lazy" width="794" height="794"></span><h3><small>${c}</small>${t}</h3><p>${d}</p><span class="kt">${c}</span><span class="ok">↗</span></a>`}).join("");
+dz.innerHTML=U.map(([id,t,d,k],i)=>{const c=K[k.split(" ")[0]];return `<a class="sat" data-k="${k}" data-id="${id}" href="https://www.etsy.com/listing/${id}" target="_blank" rel="noopener"><span class="no">${String(i+1).padStart(2,"0")}</span><span class="kc"><img src="${id}.jpg" alt="" loading="lazy" width="794" height="794"></span><h3><small>${c}</small>${t}</h3><p>${d}</p><span class="kt">${c}</span><span class="ok">↗&#xFE0E;</span></a>`}).join("");
 fl.onclick=e=>{const b=e.target.closest("button");if(!b)return;fl.querySelectorAll("button").forEach(x=>x.classList.toggle("a",x===b));
  dz.querySelectorAll(".sat").forEach(r=>r.style.display=(b.dataset.k==="all"||r.dataset.k.split(" ").includes(b.dataset.k))?"":"none")};
 const onz=document.getElementById("onz"),oi=document.getElementById("onzi");let mx=0,my=0,ox=0,oy=0;
@@ -423,6 +423,8 @@ document.querySelectorAll(".gor").forEach(x=>io.observe(x));
 </script>
 </body>
 </html>
+
+
 
 
 
