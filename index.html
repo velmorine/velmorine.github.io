@@ -146,7 +146,21 @@ header.k{background:rgba(246,242,235,.84);backdrop-filter:blur(14px) saturate(1.
 .sat .ok{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .4s var(--ease)}
 .sat:hover .ok{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:rotate(-45deg)}
 .sat .kc{display:none}
-.onz{position:fixed;left:0;top:0;width:300px;aspect-ratio:1;pointer-events:none;z-index:60;border-radius:6px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s var(--ease),transform .35s var(--ease);box-shadow:0 30px 60px rgba(30,40,30,.25)}
+/* ürün vitrini (fotoğraflı ızgara) */
+.dz.iz{border:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,3vw,48px) clamp(16px,2vw,28px)}
+.urn{display:flex;flex-direction:column}
+.urn .f{position:relative;border-radius:6px;overflow:hidden;background:var(--bg2);aspect-ratio:1}
+.urn .f img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.urn:hover .f img{transform:scale(1.05)}
+.urn .f .gt{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:15px;opacity:0;transform:translateY(8px);transition:all .45s var(--ease);box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.urn:hover .f .gt{opacity:1;transform:none}
+.urn .no{display:flex;justify-content:space-between;margin-top:16px;font:500 10.5px "Inter Tight";letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.urn .no span{color:var(--mute);letter-spacing:.08em}
+.urn h3{font:500 17px/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em;margin-top:8px}
+.urn p{font-size:14px;color:var(--mute);line-height:1.5;margin-top:6px}
+.urn em{margin-top:12px;font:600 11.5px "Inter Tight";letter-spacing:.14em;color:var(--ink);font-style:normal;text-transform:uppercase}
+@media(max-width:1080px){.dz.iz{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.dz.iz{grid-template-columns:1fr 1fr;gap:28px 14px}.urn p{display:none}.urn h3{font-size:15px}.urn .no{margin-top:12px;font-size:9.5px}.urn em{display:none}.urn .f .gt{display:none}}.onz{position:fixed;left:0;top:0;width:300px;aspect-ratio:1;pointer-events:none;z-index:60;border-radius:6px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s var(--ease),transform .35s var(--ease);box-shadow:0 30px 60px rgba(30,40,30,.25)}
 .onz.g{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .onz img{width:100%;height:100%;object-fit:cover}
 .oz{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,6vw,110px);align-items:center}
@@ -268,7 +282,7 @@ details p{color:var(--ink2);padding:0 0 30px;max-width:620px}
 <section class="bl" id="koleksiyon" style="padding-top:clamp(40px,5vw,80px)"><div class="kap">
  <div class="bas"><div><span class="etk gor">The collection</span><h2 class="gor">Find your <span class="it">planner.</span></h2></div><p class="gor">Twenty-one digital products, each one an instant download from our Etsy shop.</p></div>
  <div class="fl gor" id="fl"></div>
- <div class="dz gor" id="dz"></div>
+ <div class="dz iz gor" id="dz"></div>
 </div></section>
 
 <div class="ak" aria-hidden="true"><div>
@@ -401,11 +415,11 @@ const U=[
 const dz=document.getElementById("dz"),fl=document.getElementById("fl");
 const say=k=>k==="all"?U.length:U.filter(u=>u[3].split(" ").includes(k)).length;
 fl.innerHTML=[["all","All"],...Object.entries(K)].map(([k,t],i)=>`<button class="${i?"":"a"}" data-k="${k}">${t}<sup>${say(k)}</sup></button>`).join("");
-dz.innerHTML=U.map(([id,t,d,k],i)=>{const c=K[k.split(" ")[0]];return `<a class="sat" data-k="${k}" data-id="${id}" href="https://www.etsy.com/listing/${id}" target="_blank" rel="noopener"><span class="no">${String(i+1).padStart(2,"0")}</span><span class="kc"><img src="${id}.jpg" alt="" loading="lazy" width="794" height="794"></span><h3><small>${c}</small>${t}</h3><p>${d}</p><span class="kt">${c}</span><span class="ok">↗&#xFE0E;</span></a>`}).join("");
+dz.innerHTML=U.map(([id,t,d,k],i)=>{const c=K[k.split(" ")[0]];return `<a class="urn" data-k="${k}" data-id="${id}" href="https://www.etsy.com/listing/${id}" target="_blank" rel="noopener"><div class="f"><img src="${id}.jpg" alt="${t} by Velmorine" loading="lazy" width="794" height="794"><span class="gt">↗&#xFE0E;</span></div><div class="no">${c}<span>${String(i+1).padStart(2,"0")}</span></div><h3>${t}</h3><p>${d}</p><em>View on Etsy</em></a>`}).join("");
 fl.onclick=e=>{const b=e.target.closest("button");if(!b)return;fl.querySelectorAll("button").forEach(x=>x.classList.toggle("a",x===b));
- dz.querySelectorAll(".sat").forEach(r=>r.style.display=(b.dataset.k==="all"||r.dataset.k.split(" ").includes(b.dataset.k))?"":"none")};
+ dz.querySelectorAll(".urn").forEach(r=>r.style.display=(b.dataset.k==="all"||r.dataset.k.split(" ").includes(b.dataset.k))?"":"none")};
 const onz=document.getElementById("onz"),oi=document.getElementById("onzi");let mx=0,my=0,ox=0,oy=0;
-if(matchMedia("(hover:hover) and (min-width:861px)").matches){
+if(false){
  dz.addEventListener("mousemove",e=>{mx=e.clientX+190;my=e.clientY});
  dz.querySelectorAll(".sat").forEach(r=>{r.addEventListener("mouseenter",()=>{oi.src=`${r.dataset.id}.jpg`;onz.classList.add("g")});r.addEventListener("mouseleave",()=>onz.classList.remove("g"))});
  (function f(){ox+=(mx-ox)*.14;oy+=(my-oy)*.14;onz.style.left=ox+"px";onz.style.top=oy+"px";requestAnimationFrame(f)})();}
@@ -423,6 +437,7 @@ document.querySelectorAll(".gor").forEach(x=>io.observe(x));
 </script>
 </body>
 </html>
+
 
 
 
