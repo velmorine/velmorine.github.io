@@ -144,7 +144,7 @@ en:{name:"English",loc:"en-US",
  hello_m:"Good morning",hello_a:"Good afternoon",hello_e:"Good evening",
  safe:"Safe to spend today",safe_left:"left of today's",until:"until payday on",perday:"per day",
  over:"over today's amount. Tomorrow adjusts by itself.",
- howcalc:"How is this worked out?",
+ howcalc:"How is this calculated?",
  calc_bal:"Money in your account",calc_bills:"Bills before payday",calc_debt:"Debt payments before payday",calc_goals:"Set aside for savings",calc_buf:"Safety cushion",calc_free:"Free until payday",calc_days:"Days until payday",
  onething:"Right now, one thing only",log_today:"Log anything you spent today",check_bills:"A bill is due soon: mark it when it's paid",all_good:"You're on track. Nothing else to do today.",done:"Done",
  log:"Log a spend",amount:"Amount",note:"Note (optional)",cat:"Category",add:"Add",logged:"Logged",
@@ -845,7 +845,7 @@ function render(){
   checkPayday();checkMs();
   const nav=VIEWS.map(v=>`<button class="navbtn ${view===v?"on":""}" data-go="${v}">${I[v]}<span>${t(v)}</span></button>`).join("");
   const tabs=TABS.map(v=>`<button class="${view===v||(v==="more"&&!TABS.includes(view))?"on":""}" ${v==="more"?'data-act="more"':`data-go="${v}"`}>${I[v]}<span>${t(v)}</span></button>`).join("");
-  const bar=!isFull()?`<div class="demo">${t("demo_bar")} · ${Math.max(0,DEMO_LIMIT-spendCount())}/${DEMO_LIMIT} <button class="btn small" data-act="unlockOpen" style="margin-left:8px">${t("demo_unlock")}</button></div>`:"";
+  const bar=!isFull()?`<div class="demo">${t("demo_bar")} · ${Math.min(spendCount(),DEMO_LIMIT)}/${DEMO_LIMIT} <button class="btn small" data-act="unlockOpen" style="margin-left:8px">${t("demo_unlock")}</button></div>`:"";
   const ex=S.example&&!S.exHide?`<div class="demo">${t("example_on")} <span class="exb"><button class="btn small ghost" data-act="exKeep">${t("ex_keep")}</button><button class="btn small" data-act="clearExample">${t("ex_empty")}</button><label class="btn small line" style="cursor:pointer">${t("ex_backup")}<input type="file" class="restore" accept=".json,application/json" hidden></label></span></div>`:"";
   root.innerHTML=`${bar}${ex}<div class="app ${S.focus?"focus":""}"><nav class="side"><div class="brand"><div class="logo serif">V</div><div><b>Velmorine</b><small>${t("app")}</small></div></div><div class="sidebal"><small>${t("balance_now")}</small><b>${money(currentBalance())}</b><small>${isIrregular()?t("inc_irregular"):t("nextpay")+": "+fdate(parse(S.nextPay),{day:"numeric",month:"short"})}</small></div>${nav}
    <button class="navbtn" data-act="qa" style="margin-top:auto"><span class="kbd">Ctrl K</span><span>${t("qa")}</span></button></nav>
