@@ -1,0 +1,15 @@
+{
+  "name": "Velmorine Calm Budget",
+  "short_name": "Calm Budget",
+  "description": "A calm ADHD-friendly budget: how much you can safely spend today.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1ea",
+  "theme_color": "#6b5b95",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

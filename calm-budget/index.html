@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Velmorine Calm Budget</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f6f1ea;--card:#fffdf9;--ink:#2b2622;--soft:#6f665e;--line:#e7ddd1;
+  --accent:#6b5b95;--accent-ink:#fff;--accent-soft:#ece7f5;
+  --good:#3f7d5a;--good-soft:#e3f0e8;--warn:#b5642a;--warn-soft:#f8e9dc;--bad:#b03a3a;
+  --shadow:0 1px 2px rgba(43,38,34,.05),0 6px 20px rgba(43,38,34,.06);
+  --r:18px;
+}
+[data-theme="dark"]{
+  --bg:#17151a;--card:#211e25;--ink:#f0ebe4;--soft:#a79f97;--line:#34303a;
+  --accent:#a998d6;--accent-ink:#17151a;--accent-soft:#2d2838;
+  --good:#7cc49a;--good-soft:#1f2e25;--warn:#e0a070;--warn-soft:#33261c;--bad:#e07a7a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.app{display:flex;min-height:100vh}
+nav.side{width:220px;padding:22px 14px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 20px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.brand b{display:block;font-size:15px;letter-spacing:.02em}
+.brand small{color:var(--soft);font-size:12px}
+.navbtn{display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;background:none;border-radius:12px;cursor:pointer;text-align:left;color:var(--soft);font-size:15px}
+.navbtn svg{width:19px;height:19px;flex:none}
+.navbtn.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+main{flex:1;padding:26px 28px 110px;max-width:1080px;margin:0 auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.top h1{margin:0;font-size:30px;font-weight:600}
+.top .date{color:var(--soft);font-size:14px}
+.tools{display:flex;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:14px}
+.btn{border:0;border-radius:12px;padding:11px 18px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer;font-size:15px}
+.btn.ghost{background:var(--accent-soft);color:var(--ink)}
+.btn.line{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.small{padding:7px 12px;font-size:14px;border-radius:10px}
+.btn.danger{background:none;border:1px solid var(--bad);color:var(--bad)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px;border:1px solid var(--line)}
+.card h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--soft);font-weight:600}
+.hero{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;background:linear-gradient(135deg,var(--card),var(--accent-soft))}
+.big{font-size:68px;line-height:1;font-weight:500;letter-spacing:-.02em;margin:6px 0 10px}
+.big.neg{color:var(--bad)}
+.sub{color:var(--soft);font-size:15px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:var(--good);border-radius:99px;transition:width .4s}
+.bar i.over{background:var(--bad)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px 14px;font-size:15px}
+.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.kv .minus{color:var(--warn)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.amt{display:flex;gap:8px}
+.amt input{flex:1;min-width:0;font-size:28px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-variant-numeric:tabular-nums}
+input.f,select.f{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+label.l{display:block;font-size:13px;color:var(--soft);margin:12px 0 5px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.list{display:flex;flex-direction:column}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t small{color:var(--soft)}
+.item .a{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-weight:600;white-space:nowrap}
+.tag.ok{background:var(--good-soft);color:var(--good)}
+.x{border:0;background:none;color:var(--soft);cursor:pointer;font-size:18px;padding:4px 6px;border-radius:8px}
+.empty{color:var(--soft);font-style:italic;padding:10px 0}
+.one{display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:var(--r);padding:16px 20px;margin-bottom:18px}
+.one .n{width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:14px;flex:none}
+.one b{flex:1;font-size:18px;font-weight:500}
+.one small{opacity:.7;display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.one .btn{background:var(--bg);color:var(--ink)}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .h{font-size:12px;color:var(--soft);text-align:center;padding-bottom:4px}
+.cal .d{min-height:74px;border-radius:12px;background:var(--bg);padding:6px 7px;font-size:12px;display:flex;flex-direction:column;gap:3px;border:1px solid transparent}
+.cal .d.today{border-color:var(--accent)}
+.cal .d.pay{background:var(--good-soft)}
+.cal .d .n{font-weight:600;font-size:13px}
+.cal .d .s{color:var(--soft);font-variant-numeric:tabular-nums}
+.cal .d .b{color:var(--warn);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .d.o{opacity:.35}
+.tabs{display:none}
+.modal{position:fixed;inset:0;background:rgba(20,18,22,.45);display:grid;place-items:center;padding:16px;z-index:50}
+.sheet{background:var(--card);border-radius:22px;padding:24px;width:100%;max-width:460px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.sheet h3{margin:0 0 6px;font-size:22px}
+.sheet p{color:var(--soft);margin:0 0 8px}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:14px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.demo{background:var(--warn-soft);color:var(--warn);text-align:center;font-size:13px;padding:7px;font-weight:600}
+.steps{display:flex;gap:6px;margin-bottom:16px}.steps i{flex:1;height:4px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--accent)}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.langs button{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;text-align:left}
+.langs button.on{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.focus .hide-focus{display:none}
+.muted{color:var(--soft);font-size:14px}
+.note{font-size:12px;color:var(--soft);margin-top:24px;text-align:center}
+@media (max-width:860px){
+  nav.side{display:none}
+  main{padding:18px 16px 110px}
+  .grid,.hero{grid-template-columns:minmax(0,1fr)}
+  .grid>*,.hero>*{min-width:0}
+  .big{font-size:56px}
+  .top h1{font-size:24px}
+  .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around}
+  .tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--soft);padding:4px 2px;cursor:pointer;flex:1}
+  .tabs button svg{width:22px;height:22px}
+  .tabs button.on{color:var(--accent);font-weight:600}
+  .cal .d{min-height:54px;padding:4px}
+  .cal .d .b{display:none}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const DEMO = true;             // hosted app starts as demo; code unlocks it
+const BUILD_FULL = false;      // offline full build: true
+const DEMO_LIMIT = 40;
+const KEY = "velmorine-calm-budget-v1";
+
+/* ---------- translations ---------- */
+const L = {
+en:{name:"English",loc:"en-US",
+ app:"Calm Budget",today:"Today",bills:"Bills",debt:"Debt",goals:"Savings",month:"Month",settings:"Settings",
+ hello_m:"Good morning",hello_a:"Good afternoon",hello_e:"Good evening",
+ safe:"Safe to spend today",safe_left:"left of today's",until:"until payday on",perday:"per day",
+ over:"over today's amount. Tomorrow adjusts by itself.",
+ howcalc:"How is this worked out?",
+ calc_bal:"Money in your account",calc_bills:"Bills before payday",calc_debt:"Debt payments before payday",calc_goals:"Set aside for savings",calc_buf:"Safety cushion",calc_free:"Free until payday",calc_days:"Days until payday",
+ onething:"Right now, one thing only",log_today:"Log anything you spent today",check_bills:"A bill is due soon: mark it when it's paid",all_good:"You're on track. Nothing else to do today.",done:"Done",
+ log:"Log a spend",amount:"Amount",note:"Note (optional)",cat:"Category",add:"Add",logged:"Logged",
+ spent_today:"What you logged today",nothing_today:"Nothing logged yet today. That's fine.",
+ coming:"Coming up before payday",nothing_coming:"No bills before payday.",
+ fixbal:"Fix balance",fixbal_t:"What does your bank app say right now?",fixbal_p:"Forgot to log a few things? No problem. Type your real balance and everything catches up.",
+ save:"Save",cancel:"Cancel",del:"Delete",edit:"Edit",
+ paid:"Paid",markpaid:"Mark paid",due:"due",overdue:"overdue",
+ addbill:"Add a bill",billname:"Bill name",nextdue:"Next due date",repeat:"Repeats",
+ f_weekly:"Every week",f_biweekly:"Every 2 weeks",f_monthly:"Every month",f_quarterly:"Every 3 months",f_yearly:"Every year",f_semimonthly:"Twice a month",f_once:"Once",
+ permonth:"per month on average",
+ adddebt:"Add a debt",debtname:"Name",debtbal:"Balance owed",apr:"Interest rate (APR %)",minpay:"Monthly payment",dueday:"Payment day of month",
+ debtfree:"Debt-free in about",months:"months",mpay:"Log a payment",total_debt:"Total owed",never:"The payment doesn't cover the interest. Try a higher payment.",
+ addgoal:"Add a savings goal",goalname:"Goal",target:"Target",saved:"Saved so far",perpay:"Set aside each payday",addmoney:"Add money",
+ goal_done:"Reached!",
+ payday:"Payday",nextpay:"Next payday",payamt:"Usual pay amount",payfreq:"How often are you paid?",
+ payday_t:"Payday!",payday_p:"Did your pay arrive? Add it and a fresh period starts.",payday_add:"Add pay",payday_skip:"Not yet",
+ cushion:"Safety cushion (kept out of safe-to-spend)",
+ language:"Language",currency:"Currency",theme:"Dark mode",focus:"Focus mode",
+ backup:"Download a backup",restore:"Open a backup",reset:"Start over",reset_q:"Delete everything on this device and start over?",
+ backup_p:"Your data stays only on this device. Download a backup now and then, and open it on a new phone or computer.",
+ restored:"Backup opened",
+ welcome:"Welcome",welcome_p:"A calm budget that tells you one thing: how much you can safely spend today. No account, no bank login, no subscription.",
+ step_lang:"Choose your language",step_cur:"Choose your currency",step_bal:"How much is in your account right now?",step_bal_p:"Just type what your banking app shows. You can fix it any time.",
+ step_pay:"When is your next payday?",next:"Next",back:"Back",start:"Start",example:"Look around with example numbers",
+ example_on:"You're looking at example numbers.",example_clear:"Start with my own numbers",
+ c_food:"Food",c_coffee:"Coffee",c_groceries:"Groceries",c_transport:"Transport",c_fun:"Fun",c_home:"Home",c_other:"Other",c_bill:"Bill",
+ spent_month:"Spent this month",bills_month:"Bills this month",
+ brain:"Brain dump",brain_p:"Something on your mind about money? Park it here.",
+ demo_bar:"Demo version",demo_full:"The demo is full (40 spends). Your entries stay readable. The full version has no limit.",
+ install:"Tip: add this page to your Home Screen and it opens like an app, even offline.",
+ notadvice:"A planning tool, not financial advice.",
+ mon:"Mon",
+},
+de:{name:"Deutsch",loc:"de-DE",
+ app:"Ruhiges Budget",today:"Heute",bills:"Rechnungen",debt:"Schulden",goals:"Sparen",month:"Monat",settings:"Einstellungen",
+ hello_m:"Guten Morgen",hello_a:"Guten Tag",hello_e:"Guten Abend",
+ safe:"Heute sicher ausgeben",safe_left:"übrig von heute",until:"bis zum Zahltag am",perday:"pro Tag",
+ over:"über dem heutigen Betrag. Morgen gleicht sich das von selbst aus.",
+ howcalc:"Wie wird das berechnet?",
+ calc_bal:"Geld auf deinem Konto",calc_bills:"Rechnungen vor dem Zahltag",calc_debt:"Schuldenraten vor dem Zahltag",calc_goals:"Zum Sparen zurückgelegt",calc_buf:"Sicherheitspolster",calc_free:"Frei bis zum Zahltag",calc_days:"Tage bis zum Zahltag",
+ onething:"Jetzt nur eine Sache",log_today:"Trage ein, was du heute ausgegeben hast",check_bills:"Bald ist eine Rechnung fällig: markiere sie, wenn sie bezahlt ist",all_good:"Alles im Plan. Heute ist nichts mehr zu tun.",done:"Erledigt",
+ log:"Ausgabe eintragen",amount:"Betrag",note:"Notiz (optional)",cat:"Kategorie",add:"Hinzufügen",logged:"Eingetragen",
+ spent_today:"Heute eingetragen",nothing_today:"Heute noch nichts eingetragen. Das ist okay.",
+ coming:"Fällig vor dem Zahltag",nothing_coming:"Keine Rechnungen vor dem Zahltag.",
+ fixbal:"Kontostand korrigieren",fixbal_t:"Was zeigt deine Banking-App gerade?",fixbal_p:"Ein paar Ausgaben vergessen? Kein Problem. Gib deinen echten Kontostand ein und alles stimmt wieder.",
+ save:"Speichern",cancel:"Abbrechen",del:"Löschen",edit:"Bearbeiten",
+ paid:"Bezahlt",markpaid:"Als bezahlt markieren",due:"fällig",overdue:"überfällig",
+ addbill:"Rechnung hinzufügen",billname:"Name der Rechnung",nextdue:"Nächstes Fälligkeitsdatum",repeat:"Wiederholt sich",
+ f_weekly:"Jede Woche",f_biweekly:"Alle 2 Wochen",f_monthly:"Jeden Monat",f_quarterly:"Alle 3 Monate",f_yearly:"Jedes Jahr",f_semimonthly:"Zweimal im Monat",f_once:"Einmalig",
+ permonth:"pro Monat im Schnitt",
+ adddebt:"Schuld hinzufügen",debtname:"Name",debtbal:"Offener Betrag",apr:"Zinssatz (effektiv, %)",minpay:"Monatliche Rate",dueday:"Zahltag im Monat",
+ debtfree:"Schuldenfrei in etwa",months:"Monaten",mpay:"Zahlung eintragen",total_debt:"Insgesamt offen",never:"Die Rate deckt die Zinsen nicht. Versuche eine höhere Rate.",
+ addgoal:"Sparziel hinzufügen",goalname:"Ziel",target:"Zielbetrag",saved:"Bisher gespart",perpay:"Pro Zahltag zurücklegen",addmoney:"Geld hinzufügen",
+ goal_done:"Erreicht!",
+ payday:"Zahltag",nextpay:"Nächster Zahltag",payamt:"Übliches Gehalt",payfreq:"Wie oft wirst du bezahlt?",
+ payday_t:"Zahltag!",payday_p:"Ist dein Geld da? Trage es ein und ein neuer Zeitraum beginnt.",payday_add:"Gehalt eintragen",payday_skip:"Noch nicht",
+ cushion:"Sicherheitspolster (nicht zum Ausgeben)",
+ language:"Sprache",currency:"Währung",theme:"Dunkelmodus",focus:"Fokusmodus",
+ backup:"Sicherung herunterladen",restore:"Sicherung öffnen",reset:"Neu anfangen",reset_q:"Alles auf diesem Gerät löschen und neu anfangen?",
+ backup_p:"Deine Daten bleiben nur auf diesem Gerät. Lade ab und zu eine Sicherung herunter und öffne sie auf einem neuen Handy oder Computer.",
+ restored:"Sicherung geöffnet",
+ welcome:"Willkommen",welcome_p:"Ein ruhiges Budget, das dir eine Sache sagt: wie viel du heute sicher ausgeben kannst. Kein Konto, kein Bank-Login, kein Abo.",
+ step_lang:"Wähle deine Sprache",step_cur:"Wähle deine Währung",step_bal:"Wie viel ist gerade auf deinem Konto?",step_bal_p:"Gib einfach ein, was deine Banking-App zeigt. Du kannst es jederzeit korrigieren.",
+ step_pay:"Wann ist dein nächster Zahltag?",next:"Weiter",back:"Zurück",start:"Los geht's",example:"Mit Beispielzahlen umsehen",
+ example_on:"Du siehst Beispielzahlen.",example_clear:"Mit meinen eigenen Zahlen starten",
+ c_food:"Essen",c_coffee:"Kaffee",c_groceries:"Lebensmittel",c_transport:"Fahrten",c_fun:"Freizeit",c_home:"Zuhause",c_other:"Sonstiges",c_bill:"Rechnung",
+ spent_month:"Diesen Monat ausgegeben",bills_month:"Rechnungen diesen Monat",
+ brain:"Gedankenablage",brain_p:"Etwas zum Thema Geld im Kopf? Leg es hier ab.",
+ demo_bar:"Demoversion",demo_full:"Die Demo ist voll (40 Ausgaben). Deine Einträge bleiben lesbar. Die Vollversion hat kein Limit.",
+ install:"Tipp: Füge diese Seite zum Startbildschirm hinzu, dann öffnet sie sich wie eine App, auch offline.",
+ notadvice:"Ein Planungswerkzeug, keine Finanzberatung.",
+ mon:"Mo",
+},
+fr:{name:"Français",loc:"fr-FR",
+ app:"Budget serein",today:"Aujourd'hui",bills:"Factures",debt:"Dettes",goals:"Épargne",month:"Mois",settings:"Réglages",
+ hello_m:"Bonjour",hello_a:"Bon après-midi",hello_e:"Bonsoir",
+ safe:"À dépenser sans risque aujourd'hui",safe_left:"restant sur",until:"jusqu'à la paie du",perday:"par jour",
+ over:"au-dessus du montant du jour. Demain s'ajuste tout seul.",
+ howcalc:"Comment c'est calculé ?",
+ calc_bal:"Argent sur votre compte",calc_bills:"Factures avant la paie",calc_debt:"Remboursements avant la paie",calc_goals:"Mis de côté pour l'épargne",calc_buf:"Coussin de sécurité",calc_free:"Libre jusqu'à la paie",calc_days:"Jours avant la paie",
+ onething:"Maintenant, une seule chose",log_today:"Notez ce que vous avez dépensé aujourd'hui",check_bills:"Une facture arrive bientôt : cochez-la une fois payée",all_good:"Tout va bien. Rien d'autre à faire aujourd'hui.",done:"Fait",
+ log:"Noter une dépense",amount:"Montant",note:"Note (facultatif)",cat:"Catégorie",add:"Ajouter",logged:"Noté",
+ spent_today:"Noté aujourd'hui",nothing_today:"Rien de noté aujourd'hui. Ce n'est pas grave.",
+ coming:"À payer avant la paie",nothing_coming:"Aucune facture avant la paie.",
+ fixbal:"Corriger le solde",fixbal_t:"Que montre votre appli bancaire en ce moment ?",fixbal_p:"Oublié de noter quelques dépenses ? Aucun souci. Tapez votre vrai solde et tout se remet à jour.",
+ save:"Enregistrer",cancel:"Annuler",del:"Supprimer",edit:"Modifier",
+ paid:"Payé",markpaid:"Marquer payé",due:"échéance",overdue:"en retard",
+ addbill:"Ajouter une facture",billname:"Nom de la facture",nextdue:"Prochaine échéance",repeat:"Se répète",
+ f_weekly:"Chaque semaine",f_biweekly:"Toutes les 2 semaines",f_monthly:"Chaque mois",f_quarterly:"Tous les 3 mois",f_yearly:"Chaque année",f_semimonthly:"Deux fois par mois",f_once:"Une fois",
+ permonth:"par mois en moyenne",
+ adddebt:"Ajouter une dette",debtname:"Nom",debtbal:"Montant dû",apr:"Taux d'intérêt (TAEG %)",minpay:"Mensualité",dueday:"Jour de paiement du mois",
+ debtfree:"Sans dette dans environ",months:"mois",mpay:"Noter un paiement",total_debt:"Total dû",never:"La mensualité ne couvre pas les intérêts. Essayez un montant plus élevé.",
+ addgoal:"Ajouter un objectif d'épargne",goalname:"Objectif",target:"Montant visé",saved:"Déjà épargné",perpay:"À mettre de côté à chaque paie",addmoney:"Ajouter de l'argent",
+ goal_done:"Atteint !",
+ payday:"Paie",nextpay:"Prochaine paie",payamt:"Montant habituel de la paie",payfreq:"À quelle fréquence êtes-vous payé ?",
+ payday_t:"Jour de paie !",payday_p:"Votre paie est arrivée ? Ajoutez-la et une nouvelle période commence.",payday_add:"Ajouter la paie",payday_skip:"Pas encore",
+ cushion:"Coussin de sécurité (non dépensable)",
+ language:"Langue",currency:"Devise",theme:"Mode sombre",focus:"Mode concentration",
+ backup:"Télécharger une sauvegarde",restore:"Ouvrir une sauvegarde",reset:"Tout recommencer",reset_q:"Tout effacer sur cet appareil et recommencer ?",
+ backup_p:"Vos données restent uniquement sur cet appareil. Téléchargez une sauvegarde de temps en temps et ouvrez-la sur un nouveau téléphone ou ordinateur.",
+ restored:"Sauvegarde ouverte",
+ welcome:"Bienvenue",welcome_p:"Un budget serein qui vous dit une seule chose : combien vous pouvez dépenser sans risque aujourd'hui. Pas de compte, pas de connexion bancaire, pas d'abonnement.",
+ step_lang:"Choisissez votre langue",step_cur:"Choisissez votre devise",step_bal:"Combien avez-vous sur votre compte en ce moment ?",step_bal_p:"Tapez simplement ce qu'affiche votre appli bancaire. Vous pourrez corriger à tout moment.",
+ step_pay:"Quand est votre prochaine paie ?",next:"Suivant",back:"Retour",start:"Commencer",example:"Découvrir avec des chiffres d'exemple",
+ example_on:"Vous voyez des chiffres d'exemple.",example_clear:"Commencer avec mes propres chiffres",
+ c_food:"Repas",c_coffee:"Café",c_groceries:"Courses",c_transport:"Transport",c_fun:"Loisirs",c_home:"Maison",c_other:"Autre",c_bill:"Facture",
+ spent_month:"Dépensé ce mois-ci",bills_month:"Factures ce mois-ci",
+ brain:"Vide-tête",brain_p:"Une pensée sur l'argent ? Déposez-la ici.",
+ demo_bar:"Version démo",demo_full:"La démo est pleine (40 dépenses). Vos saisies restent lisibles. La version complète n'a pas de limite.",
+ install:"Astuce : ajoutez cette page à l'écran d'accueil, elle s'ouvrira comme une appli, même hors ligne.",
+ notadvice:"Un outil de planification, pas un conseil financier.",
+ mon:"Lun",
+},
+it:{name:"Italiano",loc:"it-IT",
+ app:"Budget sereno",today:"Oggi",bills:"Bollette",debt:"Debiti",goals:"Risparmi",month:"Mese",settings:"Impostazioni",
+ hello_m:"Buongiorno",hello_a:"Buon pomeriggio",hello_e:"Buonasera",
+ safe:"Puoi spendere oggi senza rischi",safe_left:"rimasti su",until:"fino allo stipendio del",perday:"al giorno",
+ over:"oltre l'importo di oggi. Domani si sistema da solo.",
+ howcalc:"Come viene calcolato?",
+ calc_bal:"Soldi sul conto",calc_bills:"Bollette prima dello stipendio",calc_debt:"Rate prima dello stipendio",calc_goals:"Messi da parte per i risparmi",calc_buf:"Cuscinetto di sicurezza",calc_free:"Liberi fino allo stipendio",calc_days:"Giorni allo stipendio",
+ onething:"Adesso, una cosa sola",log_today:"Annota quello che hai speso oggi",check_bills:"Una bolletta scade presto: segnala quando l'hai pagata",all_good:"Sei in linea. Oggi non c'è altro da fare.",done:"Fatto",
+ log:"Annota una spesa",amount:"Importo",note:"Nota (facoltativa)",cat:"Categoria",add:"Aggiungi",logged:"Annotato",
+ spent_today:"Annotato oggi",nothing_today:"Ancora niente annotato oggi. Va bene così.",
+ coming:"In scadenza prima dello stipendio",nothing_coming:"Nessuna bolletta prima dello stipendio.",
+ fixbal:"Correggi il saldo",fixbal_t:"Cosa mostra adesso l'app della banca?",fixbal_p:"Dimenticato di annotare qualcosa? Nessun problema. Scrivi il saldo reale e tutto si rimette in pari.",
+ save:"Salva",cancel:"Annulla",del:"Elimina",edit:"Modifica",
+ paid:"Pagata",markpaid:"Segna come pagata",due:"scadenza",overdue:"scaduta",
+ addbill:"Aggiungi una bolletta",billname:"Nome della bolletta",nextdue:"Prossima scadenza",repeat:"Si ripete",
+ f_weekly:"Ogni settimana",f_biweekly:"Ogni 2 settimane",f_monthly:"Ogni mese",f_quarterly:"Ogni 3 mesi",f_yearly:"Ogni anno",f_semimonthly:"Due volte al mese",f_once:"Una volta",
+ permonth:"al mese in media",
+ adddebt:"Aggiungi un debito",debtname:"Nome",debtbal:"Importo dovuto",apr:"Tasso d'interesse (TAEG %)",minpay:"Rata mensile",dueday:"Giorno del pagamento",
+ debtfree:"Senza debiti in circa",months:"mesi",mpay:"Annota un pagamento",total_debt:"Totale dovuto",never:"La rata non copre gli interessi. Prova con una rata più alta.",
+ addgoal:"Aggiungi un obiettivo",goalname:"Obiettivo",target:"Importo obiettivo",saved:"Risparmiato finora",perpay:"Da mettere da parte a ogni stipendio",addmoney:"Aggiungi soldi",
+ goal_done:"Raggiunto!",
+ payday:"Stipendio",nextpay:"Prossimo stipendio",payamt:"Importo abituale",payfreq:"Ogni quanto vieni pagato?",
+ payday_t:"È arrivato lo stipendio!",payday_p:"Lo stipendio è arrivato? Aggiungilo e inizia un nuovo periodo.",payday_add:"Aggiungi stipendio",payday_skip:"Non ancora",
+ cushion:"Cuscinetto di sicurezza (non da spendere)",
+ language:"Lingua",currency:"Valuta",theme:"Modalità scura",focus:"Modalità concentrazione",
+ backup:"Scarica un backup",restore:"Apri un backup",reset:"Ricomincia",reset_q:"Cancellare tutto su questo dispositivo e ricominciare?",
+ backup_p:"I tuoi dati restano solo su questo dispositivo. Scarica un backup ogni tanto e aprilo su un nuovo telefono o computer.",
+ restored:"Backup aperto",
+ welcome:"Benvenuto",welcome_p:"Un budget sereno che ti dice una cosa sola: quanto puoi spendere oggi senza rischi. Niente account, niente accesso alla banca, niente abbonamento.",
+ step_lang:"Scegli la lingua",step_cur:"Scegli la valuta",step_bal:"Quanto hai sul conto adesso?",step_bal_p:"Scrivi quello che mostra l'app della banca. Puoi correggerlo quando vuoi.",
+ step_pay:"Quando arriva il prossimo stipendio?",next:"Avanti",back:"Indietro",start:"Inizia",example:"Dai un'occhiata con numeri di esempio",
+ example_on:"Stai guardando numeri di esempio.",example_clear:"Inizia con i miei numeri",
+ c_food:"Cibo",c_coffee:"Caffè",c_groceries:"Spesa",c_transport:"Trasporti",c_fun:"Svago",c_home:"Casa",c_other:"Altro",c_bill:"Bolletta",
+ spent_month:"Speso questo mese",bills_month:"Bollette questo mese",
+ brain:"Svuota-mente",brain_p:"Un pensiero sui soldi? Lascialo qui.",
+ demo_bar:"Versione demo",demo_full:"La demo è piena (40 spese). Le tue voci restano leggibili. La versione completa non ha limiti.",
+ install:"Consiglio: aggiungi questa pagina alla schermata Home e si aprirà come un'app, anche offline.",
+ notadvice:"Uno strumento di pianificazione, non una consulenza finanziaria.",
+ mon:"Lun",
+},
+es:{name:"Español",loc:"es-ES",
+ app:"Presupuesto en calma",today:"Hoy",bills:"Facturas",debt:"Deudas",goals:"Ahorro",month:"Mes",settings:"Ajustes",
+ hello_m:"Buenos días",hello_a:"Buenas tardes",hello_e:"Buenas noches",
+ safe:"Puedes gastar hoy sin riesgo",safe_left:"quedan de",until:"hasta el cobro del",perday:"al día",
+ over:"por encima de lo de hoy. Mañana se ajusta solo.",
+ howcalc:"¿Cómo se calcula?",
+ calc_bal:"Dinero en tu cuenta",calc_bills:"Facturas antes del cobro",calc_debt:"Pagos de deudas antes del cobro",calc_goals:"Apartado para ahorro",calc_buf:"Colchón de seguridad",calc_free:"Libre hasta el cobro",calc_days:"Días hasta el cobro",
+ onething:"Ahora, solo una cosa",log_today:"Anota lo que has gastado hoy",check_bills:"Pronto vence una factura: márcala cuando esté pagada",all_good:"Vas bien. Hoy no hay nada más que hacer.",done:"Hecho",
+ log:"Anotar un gasto",amount:"Importe",note:"Nota (opcional)",cat:"Categoría",add:"Añadir",logged:"Anotado",
+ spent_today:"Anotado hoy",nothing_today:"Hoy aún no hay nada anotado. No pasa nada.",
+ coming:"Vence antes del cobro",nothing_coming:"No hay facturas antes del cobro.",
+ fixbal:"Corregir saldo",fixbal_t:"¿Qué dice ahora tu app del banco?",fixbal_p:"¿Se te olvidó anotar algo? No pasa nada. Escribe tu saldo real y todo se pone al día.",
+ save:"Guardar",cancel:"Cancelar",del:"Eliminar",edit:"Editar",
+ paid:"Pagada",markpaid:"Marcar pagada",due:"vence",overdue:"vencida",
+ addbill:"Añadir una factura",billname:"Nombre de la factura",nextdue:"Próximo vencimiento",repeat:"Se repite",
+ f_weekly:"Cada semana",f_biweekly:"Cada 2 semanas",f_monthly:"Cada mes",f_quarterly:"Cada 3 meses",f_yearly:"Cada año",f_semimonthly:"Dos veces al mes",f_once:"Una vez",
+ permonth:"al mes de media",
+ adddebt:"Añadir una deuda",debtname:"Nombre",debtbal:"Saldo pendiente",apr:"Tipo de interés (TAE %)",minpay:"Pago mensual",dueday:"Día de pago del mes",
+ debtfree:"Sin deudas en unos",months:"meses",mpay:"Anotar un pago",total_debt:"Total pendiente",never:"El pago no cubre los intereses. Prueba con un pago mayor.",
+ addgoal:"Añadir una meta de ahorro",goalname:"Meta",target:"Objetivo",saved:"Ahorrado hasta ahora",perpay:"Apartar en cada cobro",addmoney:"Añadir dinero",
+ goal_done:"¡Conseguido!",
+ payday:"Cobro",nextpay:"Próximo cobro",payamt:"Importe habitual",payfreq:"¿Cada cuánto cobras?",
+ payday_t:"¡Día de cobro!",payday_p:"¿Ha llegado tu sueldo? Añádelo y empieza un periodo nuevo.",payday_add:"Añadir sueldo",payday_skip:"Todavía no",
+ cushion:"Colchón de seguridad (no para gastar)",
+ language:"Idioma",currency:"Moneda",theme:"Modo oscuro",focus:"Modo concentración",
+ backup:"Descargar una copia",restore:"Abrir una copia",reset:"Empezar de nuevo",reset_q:"¿Borrar todo en este dispositivo y empezar de nuevo?",
+ backup_p:"Tus datos se quedan solo en este dispositivo. Descarga una copia de vez en cuando y ábrela en un móvil u ordenador nuevo.",
+ restored:"Copia abierta",
+ welcome:"Bienvenida",welcome_p:"Un presupuesto en calma que te dice una sola cosa: cuánto puedes gastar hoy sin riesgo. Sin cuenta, sin acceso al banco, sin suscripción.",
+ step_lang:"Elige tu idioma",step_cur:"Elige tu moneda",step_bal:"¿Cuánto tienes ahora en la cuenta?",step_bal_p:"Escribe lo que muestra tu app del banco. Puedes corregirlo cuando quieras.",
+ step_pay:"¿Cuándo es tu próximo cobro?",next:"Siguiente",back:"Atrás",start:"Empezar",example:"Echar un vistazo con números de ejemplo",
+ example_on:"Estás viendo números de ejemplo.",example_clear:"Empezar con mis propios números",
+ c_food:"Comida",c_coffee:"Café",c_groceries:"Súper",c_transport:"Transporte",c_fun:"Ocio",c_home:"Casa",c_other:"Otros",c_bill:"Factura",
+ spent_month:"Gastado este mes",bills_month:"Facturas este mes",
+ brain:"Vaciar la mente",brain_p:"¿Algo de dinero en la cabeza? Déjalo aquí.",
+ demo_bar:"Versión demo",demo_full:"La demo está llena (40 gastos). Tus datos siguen visibles. La versión completa no tiene límite.",
+ install:"Consejo: añade esta página a la pantalla de inicio y se abrirá como una app, incluso sin conexión.",
+ notadvice:"Una herramienta de planificación, no asesoramiento financiero.",
+ mon:"Lun",
+},
+pt:{name:"Português",loc:"pt-PT",
+ app:"Orçamento calmo",today:"Hoje",bills:"Contas",debt:"Dívidas",goals:"Poupança",month:"Mês",settings:"Definições",
+ hello_m:"Bom dia",hello_a:"Boa tarde",hello_e:"Boa noite",
+ safe:"Pode gastar hoje sem risco",safe_left:"restantes de",until:"até ao salário de",perday:"por dia",
+ over:"acima do valor de hoje. Amanhã ajusta-se sozinho.",
+ howcalc:"Como é calculado?",
+ calc_bal:"Dinheiro na conta",calc_bills:"Contas antes do salário",calc_debt:"Prestações antes do salário",calc_goals:"Posto de parte para poupar",calc_buf:"Almofada de segurança",calc_free:"Livre até ao salário",calc_days:"Dias até ao salário",
+ onething:"Agora, só uma coisa",log_today:"Registe o que gastou hoje",check_bills:"Uma conta vence em breve: marque-a quando estiver paga",all_good:"Está tudo em dia. Hoje não há mais nada a fazer.",done:"Feito",
+ log:"Registar um gasto",amount:"Valor",note:"Nota (opcional)",cat:"Categoria",add:"Adicionar",logged:"Registado",
+ spent_today:"Registado hoje",nothing_today:"Ainda nada registado hoje. Não faz mal.",
+ coming:"A pagar antes do salário",nothing_coming:"Nenhuma conta antes do salário.",
+ fixbal:"Corrigir saldo",fixbal_t:"O que mostra agora a app do banco?",fixbal_p:"Esqueceu-se de registar algo? Sem problema. Escreva o saldo real e tudo fica em dia.",
+ save:"Guardar",cancel:"Cancelar",del:"Eliminar",edit:"Editar",
+ paid:"Paga",markpaid:"Marcar como paga",due:"vence",overdue:"em atraso",
+ addbill:"Adicionar uma conta",billname:"Nome da conta",nextdue:"Próximo vencimento",repeat:"Repete",
+ f_weekly:"Todas as semanas",f_biweekly:"De 2 em 2 semanas",f_monthly:"Todos os meses",f_quarterly:"De 3 em 3 meses",f_yearly:"Todos os anos",f_semimonthly:"Duas vezes por mês",f_once:"Uma vez",
+ permonth:"por mês em média",
+ adddebt:"Adicionar uma dívida",debtname:"Nome",debtbal:"Valor em dívida",apr:"Taxa de juro (TAEG %)",minpay:"Prestação mensal",dueday:"Dia de pagamento do mês",
+ debtfree:"Sem dívidas em cerca de",months:"meses",mpay:"Registar um pagamento",total_debt:"Total em dívida",never:"A prestação não cobre os juros. Experimente um valor mais alto.",
+ addgoal:"Adicionar um objetivo",goalname:"Objetivo",target:"Valor alvo",saved:"Poupado até agora",perpay:"Pôr de parte em cada salário",addmoney:"Adicionar dinheiro",
+ goal_done:"Alcançado!",
+ payday:"Salário",nextpay:"Próximo salário",payamt:"Valor habitual",payfreq:"De quanto em quanto tempo recebe?",
+ payday_t:"Dia de salário!",payday_p:"O salário já chegou? Adicione-o e começa um novo período.",payday_add:"Adicionar salário",payday_skip:"Ainda não",
+ cushion:"Almofada de segurança (não para gastar)",
+ language:"Idioma",currency:"Moeda",theme:"Modo escuro",focus:"Modo foco",
+ backup:"Descarregar uma cópia",restore:"Abrir uma cópia",reset:"Recomeçar",reset_q:"Apagar tudo neste dispositivo e recomeçar?",
+ backup_p:"Os seus dados ficam só neste dispositivo. Descarregue uma cópia de vez em quando e abra-a num telemóvel ou computador novo.",
+ restored:"Cópia aberta",
+ welcome:"Bem-vindo",welcome_p:"Um orçamento calmo que lhe diz uma só coisa: quanto pode gastar hoje sem risco. Sem conta, sem acesso ao banco, sem subscrição.",
+ step_lang:"Escolha o idioma",step_cur:"Escolha a moeda",step_bal:"Quanto tem agora na conta?",step_bal_p:"Escreva o que a app do banco mostra. Pode corrigir a qualquer momento.",
+ step_pay:"Quando é o próximo salário?",next:"Seguinte",back:"Voltar",start:"Começar",example:"Explorar com números de exemplo",
+ example_on:"Está a ver números de exemplo.",example_clear:"Começar com os meus números",
+ c_food:"Comida",c_coffee:"Café",c_groceries:"Supermercado",c_transport:"Transportes",c_fun:"Lazer",c_home:"Casa",c_other:"Outros",c_bill:"Conta",
+ spent_month:"Gasto este mês",bills_month:"Contas este mês",
+ brain:"Esvaziar a mente",brain_p:"Algum pensamento sobre dinheiro? Deixe-o aqui.",
+ demo_bar:"Versão demo",demo_full:"A demo está cheia (40 gastos). Os seus registos continuam visíveis. A versão completa não tem limite.",
+ install:"Dica: adicione esta página ao ecrã principal e abre como uma app, mesmo offline.",
+ notadvice:"Uma ferramenta de planeamento, não aconselhamento financeiro.",
+ mon:"Seg",
+},
+nl:{name:"Nederlands",loc:"nl-NL",
+ app:"Rustig budget",today:"Vandaag",bills:"Rekeningen",debt:"Schulden",goals:"Sparen",month:"Maand",settings:"Instellingen",
+ hello_m:"Goedemorgen",hello_a:"Goedemiddag",hello_e:"Goedenavond",
+ safe:"Vandaag veilig uit te geven",safe_left:"over van",until:"tot de betaaldag op",perday:"per dag",
+ over:"boven het bedrag van vandaag. Morgen past zich vanzelf aan.",
+ howcalc:"Hoe wordt dit berekend?",
+ calc_bal:"Geld op je rekening",calc_bills:"Rekeningen vóór de betaaldag",calc_debt:"Aflossingen vóór de betaaldag",calc_goals:"Opzij gezet om te sparen",calc_buf:"Veiligheidsbuffer",calc_free:"Vrij tot de betaaldag",calc_days:"Dagen tot de betaaldag",
+ onething:"Nu maar één ding",log_today:"Noteer wat je vandaag hebt uitgegeven",check_bills:"Er komt een rekening aan: vink hem af als hij betaald is",all_good:"Je ligt op koers. Vandaag hoeft er niets meer.",done:"Klaar",
+ log:"Uitgave noteren",amount:"Bedrag",note:"Notitie (optioneel)",cat:"Categorie",add:"Toevoegen",logged:"Genoteerd",
+ spent_today:"Vandaag genoteerd",nothing_today:"Vandaag nog niets genoteerd. Dat is oké.",
+ coming:"Te betalen vóór de betaaldag",nothing_coming:"Geen rekeningen vóór de betaaldag.",
+ fixbal:"Saldo corrigeren",fixbal_t:"Wat zegt je bankapp nu?",fixbal_p:"Een paar dingen vergeten te noteren? Geen probleem. Typ je echte saldo en alles klopt weer.",
+ save:"Opslaan",cancel:"Annuleren",del:"Verwijderen",edit:"Bewerken",
+ paid:"Betaald",markpaid:"Markeer als betaald",due:"vervalt",overdue:"te laat",
+ addbill:"Rekening toevoegen",billname:"Naam van de rekening",nextdue:"Volgende vervaldatum",repeat:"Herhaalt",
+ f_weekly:"Elke week",f_biweekly:"Elke 2 weken",f_monthly:"Elke maand",f_quarterly:"Elke 3 maanden",f_yearly:"Elk jaar",f_semimonthly:"Twee keer per maand",f_once:"Eenmalig",
+ permonth:"per maand gemiddeld",
+ adddebt:"Schuld toevoegen",debtname:"Naam",debtbal:"Openstaand bedrag",apr:"Rente (JKP %)",minpay:"Maandbedrag",dueday:"Betaaldag van de maand",
+ debtfree:"Schuldenvrij in ongeveer",months:"maanden",mpay:"Betaling noteren",total_debt:"Totaal openstaand",never:"Het maandbedrag dekt de rente niet. Probeer een hoger bedrag.",
+ addgoal:"Spaardoel toevoegen",goalname:"Doel",target:"Doelbedrag",saved:"Tot nu toe gespaard",perpay:"Per betaaldag opzij zetten",addmoney:"Geld toevoegen",
+ goal_done:"Gehaald!",
+ payday:"Betaaldag",nextpay:"Volgende betaaldag",payamt:"Gebruikelijk salaris",payfreq:"Hoe vaak word je betaald?",
+ payday_t:"Betaaldag!",payday_p:"Is je salaris binnen? Voeg het toe en een nieuwe periode begint.",payday_add:"Salaris toevoegen",payday_skip:"Nog niet",
+ cushion:"Veiligheidsbuffer (niet om uit te geven)",
+ language:"Taal",currency:"Valuta",theme:"Donkere modus",focus:"Focusmodus",
+ backup:"Back-up downloaden",restore:"Back-up openen",reset:"Opnieuw beginnen",reset_q:"Alles op dit apparaat wissen en opnieuw beginnen?",
+ backup_p:"Je gegevens blijven alleen op dit apparaat. Download af en toe een back-up en open die op een nieuwe telefoon of computer.",
+ restored:"Back-up geopend",
+ welcome:"Welkom",welcome_p:"Een rustig budget dat je één ding vertelt: hoeveel je vandaag veilig kunt uitgeven. Geen account, geen bank-login, geen abonnement.",
+ step_lang:"Kies je taal",step_cur:"Kies je valuta",step_bal:"Hoeveel staat er nu op je rekening?",step_bal_p:"Typ gewoon wat je bankapp laat zien. Je kunt het altijd corrigeren.",
+ step_pay:"Wanneer is je volgende betaaldag?",next:"Volgende",back:"Terug",start:"Beginnen",example:"Rondkijken met voorbeeldcijfers",
+ example_on:"Je kijkt naar voorbeeldcijfers.",example_clear:"Beginnen met mijn eigen cijfers",
+ c_food:"Eten",c_coffee:"Koffie",c_groceries:"Boodschappen",c_transport:"Vervoer",c_fun:"Uitjes",c_home:"Thuis",c_other:"Overig",c_bill:"Rekening",
+ spent_month:"Deze maand uitgegeven",bills_month:"Rekeningen deze maand",
+ brain:"Hoofd leegmaken",brain_p:"Iets over geld in je hoofd? Parkeer het hier.",
+ demo_bar:"Demoversie",demo_full:"De demo is vol (40 uitgaven). Je invoer blijft zichtbaar. De volledige versie heeft geen limiet.",
+ install:"Tip: zet deze pagina op je beginscherm en hij opent als een app, ook offline.",
+ notadvice:"Een planningshulpmiddel, geen financieel advies.",
+ mon:"Ma",
+}};
+/* ---------- v2 extra strings ---------- */
+const EXTRA={
+en:{income:"Money in",envelopes:"Envelopes",milestones:"Milestones",more:"More",
+ help_safe:"Your money minus everything that must be paid before payday, shared out over the days left. Spend this or less today and you're fine.",
+ help_log:"Type an amount and tap Add. Rough numbers are fine. If something costs more than is safe, the app asks you to pause first.",
+ help_three:"Three tiny jobs a day. Do them in any order. That's the whole system.",
+ help_coming:"Bills and debt payments due before your next payday. Tap Paid when the money has gone out.",
+ help_bills:"Add every bill once. Bills that come every 3 or 12 months can be spread: a small part is set aside each payday so they never surprise you.",
+ help_debt:"Add each debt with its interest rate and monthly payment. The app shows when you'll be debt-free at that pace.",
+ help_goals:"The amount you set aside each payday is kept out of safe-to-spend and added to the goal when your pay arrives.",
+ help_env:"Each category is an envelope. Give it a monthly limit and the bar shows what's left. Over the limit? The app asks you to pause.",
+ help_income:"Pay, side jobs, refunds, gifts: anything that comes in. It's added to your balance straight away.",
+ help_month:"Spending per day, bills on their due dates and paydays in green.",
+ help_ms:"Small wins, saved automatically. Missed a day? Streaks start again, no guilt.",
+ help_wait:"Things you paused instead of buying. Still want one a week later? Buy it then.",
+ three:"Three small things",t_log:"Log what you spent today",t_bal:"Check your balance once",t_under:"Stay under",sec30:"30 sec",min1:"1 min",allday:"all day",
+ spread:"Spread it: set a little aside each payday",setaside:"set aside so far",calc_sink:"Set aside for big bills",
+ impulse_t:"Pause for a moment",impulse_safe:"This is more than is safe to spend today.",impulse_cap:"This goes over your monthly limit for",log_anyway:"Log it anyway",to_wait:"Put it on my wait list",
+ waitlist:"Wait list",buynow:"Bought it",remove:"Remove",
+ addincome:"Add money in",source:"Where from?",income_month:"Money in this month",date:"Date",
+ addenv:"Add an envelope",envname:"Envelope name",limit:"Monthly limit",nolimit:"No limit",leftof:"left of",overby:"over by",color:"Colour",
+ edittx:"Edit entry",
+ qa:"Quick actions",qa_p:"Type what you want to do…",goto:"Go to",
+ year:"Year",ms_first:"First spend logged",ms_s7:"7 days of logging in a row",ms_s30:"30 days of logging in a row",ms_bill:"First bill marked paid",ms_g50:"A savings goal half way there",ms_g100:"A savings goal reached",ms_debt:"A debt paid off",ms_under7:"7 days in a row under your safe amount",ms_new:"Milestone reached",streak:"day streak",
+ ex_keep:"Keep exploring",ex_empty:"Start empty",ex_backup:"Open my backup",
+ move:"Move to another device",move_p:"Creates a private link with all your data. Open it on your other phone or computer. Anyone with the link can see your data, so send it only to yourself.",copy:"Copy link",copied:"Copied",import_q:"Open the data from this link on this device? It replaces what is here now.",move_file:"This works in the online app. Here, use Download a backup instead.",
+ unlock:"Unlock the full version",code:"Code from your PDF",unlocked:"Full version unlocked. Thank you!",badcode:"That code doesn't match. Check the PDF.",demo_unlock:"Unlock",
+ fullv:"Full version",
+},
+de:{income:"Einnahmen",envelopes:"Umschläge",milestones:"Meilensteine",more:"Mehr",
+ help_safe:"Dein Geld minus alles, was vor dem Zahltag bezahlt werden muss, verteilt auf die restlichen Tage. Gibst du heute so viel oder weniger aus, ist alles gut.",
+ help_log:"Betrag eintippen und auf Hinzufügen tippen. Grobe Zahlen reichen. Kostet etwas mehr als sicher ist, bittet dich die App erst um eine Pause.",
+ help_three:"Drei winzige Aufgaben pro Tag, in beliebiger Reihenfolge. Das ist das ganze System.",
+ help_coming:"Rechnungen und Raten, die vor deinem nächsten Zahltag fällig sind. Tippe auf Bezahlt, wenn das Geld abgebucht ist.",
+ help_bills:"Trage jede Rechnung einmal ein. Rechnungen alle 3 oder 12 Monate lassen sich verteilen: An jedem Zahltag wird ein kleiner Teil zurückgelegt, damit sie dich nie überraschen.",
+ help_debt:"Trage jede Schuld mit Zinssatz und Monatsrate ein. Die App zeigt, wann du in diesem Tempo schuldenfrei bist.",
+ help_goals:"Der Betrag, den du pro Zahltag zurücklegst, zählt nicht zum sicheren Betrag und kommt beim Gehaltseingang zum Ziel.",
+ help_env:"Jede Kategorie ist ein Umschlag. Gib ihr ein Monatslimit und der Balken zeigt, was übrig ist. Über dem Limit? Die App bittet dich um eine Pause.",
+ help_income:"Gehalt, Nebenjob, Erstattungen, Geschenke: alles, was reinkommt. Es wird sofort zu deinem Kontostand addiert.",
+ help_month:"Ausgaben pro Tag, Rechnungen an ihrem Fälligkeitstag und Zahltage in Grün.",
+ help_ms:"Kleine Erfolge, automatisch gespeichert. Einen Tag verpasst? Serien beginnen einfach neu, ohne schlechtes Gewissen.",
+ help_wait:"Dinge, bei denen du pausiert hast statt zu kaufen. Willst du es eine Woche später immer noch? Dann kauf es.",
+ three:"Drei kleine Dinge",t_log:"Heutige Ausgaben eintragen",t_bal:"Einmal den Kontostand prüfen",t_under:"Bleib heute unter",sec30:"30 Sek.",min1:"1 Min.",allday:"ganzer Tag",
+ spread:"Verteilen: an jedem Zahltag etwas zurücklegen",setaside:"bisher zurückgelegt",calc_sink:"Für große Rechnungen zurückgelegt",
+ impulse_t:"Kurz innehalten",impulse_safe:"Das ist mehr, als du heute sicher ausgeben kannst.",impulse_cap:"Damit überschreitest du dein Monatslimit für",log_anyway:"Trotzdem eintragen",to_wait:"Auf meine Warteliste",
+ waitlist:"Warteliste",buynow:"Gekauft",remove:"Entfernen",
+ addincome:"Einnahme hinzufügen",source:"Woher?",income_month:"Einnahmen diesen Monat",date:"Datum",
+ addenv:"Umschlag hinzufügen",envname:"Name des Umschlags",limit:"Monatslimit",nolimit:"Kein Limit",leftof:"übrig von",overby:"überschritten um",color:"Farbe",
+ edittx:"Eintrag bearbeiten",
+ qa:"Schnellaktionen",qa_p:"Tippe, was du tun möchtest…",goto:"Gehe zu",
+ year:"Jahr",ms_first:"Erste Ausgabe eingetragen",ms_s7:"7 Tage am Stück eingetragen",ms_s30:"30 Tage am Stück eingetragen",ms_bill:"Erste Rechnung als bezahlt markiert",ms_g50:"Ein Sparziel zur Hälfte erreicht",ms_g100:"Ein Sparziel erreicht",ms_debt:"Eine Schuld abbezahlt",ms_under7:"7 Tage am Stück unter dem sicheren Betrag",ms_new:"Meilenstein erreicht",streak:"Tage in Folge",
+ ex_keep:"Weiter umsehen",ex_empty:"Leer starten",ex_backup:"Meine Sicherung öffnen",
+ move:"Auf ein anderes Gerät übertragen",move_p:"Erstellt einen privaten Link mit all deinen Daten. Öffne ihn auf deinem anderen Handy oder Computer. Wer den Link hat, sieht deine Daten, also schick ihn nur an dich selbst.",copy:"Link kopieren",copied:"Kopiert",import_q:"Die Daten aus diesem Link auf diesem Gerät öffnen? Das ersetzt alles, was jetzt hier ist.",move_file:"Das funktioniert in der Online-App. Nutze hier stattdessen Sicherung herunterladen.",
+ unlock:"Vollversion freischalten",code:"Code aus deinem PDF",unlocked:"Vollversion freigeschaltet. Danke!",badcode:"Der Code passt nicht. Schau bitte im PDF nach.",demo_unlock:"Freischalten",
+ fullv:"Vollversion",
+},
+fr:{income:"Rentrées",envelopes:"Enveloppes",milestones:"Étapes",more:"Plus",
+ help_safe:"Votre argent moins tout ce qui doit être payé avant la paie, réparti sur les jours restants. Dépensez ce montant ou moins aujourd'hui et tout va bien.",
+ help_log:"Tapez un montant puis Ajouter. Des chiffres approximatifs suffisent. Si quelque chose coûte plus que le montant sûr, l'appli vous propose d'abord une pause.",
+ help_three:"Trois toutes petites tâches par jour, dans l'ordre que vous voulez. C'est tout le système.",
+ help_coming:"Factures et remboursements dus avant votre prochaine paie. Touchez Payé quand l'argent est parti.",
+ help_bills:"Ajoutez chaque facture une fois. Celles qui arrivent tous les 3 ou 12 mois peuvent être lissées : une petite part est mise de côté à chaque paie pour ne jamais vous surprendre.",
+ help_debt:"Ajoutez chaque dette avec son taux et sa mensualité. L'appli montre quand vous serez sans dette à ce rythme.",
+ help_goals:"Le montant mis de côté à chaque paie est exclu du montant sûr et ajouté à l'objectif quand la paie arrive.",
+ help_env:"Chaque catégorie est une enveloppe. Donnez-lui une limite mensuelle et la barre montre ce qui reste. Limite dépassée ? L'appli vous propose une pause.",
+ help_income:"Salaire, petits boulots, remboursements, cadeaux : tout ce qui rentre. C'est ajouté tout de suite à votre solde.",
+ help_month:"Dépenses par jour, factures à leur échéance et jours de paie en vert.",
+ help_ms:"De petites victoires, enregistrées automatiquement. Un jour manqué ? Les séries recommencent, sans culpabilité.",
+ help_wait:"Ce que vous avez mis en pause au lieu de l'acheter. Toujours envie une semaine plus tard ? Achetez-le alors.",
+ three:"Trois petites choses",t_log:"Noter les dépenses du jour",t_bal:"Vérifier le solde une fois",t_under:"Rester sous",sec30:"30 s",min1:"1 min",allday:"toute la journée",
+ spread:"Lisser : mettre un peu de côté à chaque paie",setaside:"mis de côté jusqu'ici",calc_sink:"Mis de côté pour les grosses factures",
+ impulse_t:"Une petite pause",impulse_safe:"C'est plus que ce que vous pouvez dépenser sans risque aujourd'hui.",impulse_cap:"Cela dépasse votre limite mensuelle pour",log_anyway:"Noter quand même",to_wait:"Mettre sur ma liste d'attente",
+ waitlist:"Liste d'attente",buynow:"Acheté",remove:"Retirer",
+ addincome:"Ajouter une rentrée",source:"D'où ?",income_month:"Rentrées ce mois-ci",date:"Date",
+ addenv:"Ajouter une enveloppe",envname:"Nom de l'enveloppe",limit:"Limite mensuelle",nolimit:"Sans limite",leftof:"restant sur",overby:"dépassé de",color:"Couleur",
+ edittx:"Modifier la saisie",
+ qa:"Actions rapides",qa_p:"Tapez ce que vous voulez faire…",goto:"Aller à",
+ year:"Année",ms_first:"Première dépense notée",ms_s7:"7 jours de suite notés",ms_s30:"30 jours de suite notés",ms_bill:"Première facture marquée payée",ms_g50:"Un objectif d'épargne à mi-chemin",ms_g100:"Un objectif d'épargne atteint",ms_debt:"Une dette remboursée",ms_under7:"7 jours de suite sous le montant sûr",ms_new:"Étape franchie",streak:"jours de suite",
+ ex_keep:"Continuer à explorer",ex_empty:"Commencer vide",ex_backup:"Ouvrir ma sauvegarde",
+ move:"Passer à un autre appareil",move_p:"Crée un lien privé avec toutes vos données. Ouvrez-le sur votre autre téléphone ou ordinateur. Toute personne ayant le lien voit vos données : envoyez-le seulement à vous-même.",copy:"Copier le lien",copied:"Copié",import_q:"Ouvrir les données de ce lien sur cet appareil ? Elles remplacent ce qui s'y trouve.",move_file:"Cela fonctionne dans l'appli en ligne. Ici, utilisez plutôt Télécharger une sauvegarde.",
+ unlock:"Débloquer la version complète",code:"Code de votre PDF",unlocked:"Version complète débloquée. Merci !",badcode:"Ce code ne correspond pas. Vérifiez le PDF.",demo_unlock:"Débloquer",
+ fullv:"Version complète",
+},
+it:{income:"Entrate",envelopes:"Buste",milestones:"Traguardi",more:"Altro",
+ help_safe:"I tuoi soldi meno tutto ciò che va pagato prima dello stipendio, diviso per i giorni rimasti. Spendi questa cifra o meno oggi e sei a posto.",
+ help_log:"Scrivi un importo e tocca Aggiungi. Vanno bene cifre approssimative. Se qualcosa costa più del sicuro, l'app ti chiede prima una pausa.",
+ help_three:"Tre piccoli compiti al giorno, nell'ordine che vuoi. È tutto il sistema.",
+ help_coming:"Bollette e rate in scadenza prima del prossimo stipendio. Tocca Pagata quando i soldi sono usciti.",
+ help_bills:"Aggiungi ogni bolletta una volta. Quelle ogni 3 o 12 mesi si possono distribuire: a ogni stipendio si mette da parte una piccola quota, così non ti sorprendono mai.",
+ help_debt:"Aggiungi ogni debito con tasso e rata mensile. L'app mostra quando sarai senza debiti a questo ritmo.",
+ help_goals:"La cifra che metti da parte a ogni stipendio resta fuori dal sicuro e va all'obiettivo quando arriva lo stipendio.",
+ help_env:"Ogni categoria è una busta. Dalle un limite mensile e la barra mostra cosa resta. Oltre il limite? L'app ti chiede una pausa.",
+ help_income:"Stipendio, lavoretti, rimborsi, regali: tutto ciò che entra. Viene aggiunto subito al saldo.",
+ help_month:"Spese per giorno, bollette alla scadenza e giorni di stipendio in verde.",
+ help_ms:"Piccole vittorie, salvate in automatico. Saltato un giorno? Le serie ripartono, senza sensi di colpa.",
+ help_wait:"Cose che hai messo in pausa invece di comprarle. Le vuoi ancora dopo una settimana? Allora comprale.",
+ three:"Tre piccole cose",t_log:"Annota le spese di oggi",t_bal:"Controlla il saldo una volta",t_under:"Resta sotto",sec30:"30 sec",min1:"1 min",allday:"tutto il giorno",
+ spread:"Distribuisci: metti da parte un po' a ogni stipendio",setaside:"messi da parte finora",calc_sink:"Messi da parte per le bollette grandi",
+ impulse_t:"Fermati un attimo",impulse_safe:"È più di quanto puoi spendere oggi senza rischi.",impulse_cap:"Così superi il limite mensile per",log_anyway:"Annota comunque",to_wait:"Mettilo nella lista d'attesa",
+ waitlist:"Lista d'attesa",buynow:"Comprato",remove:"Rimuovi",
+ addincome:"Aggiungi un'entrata",source:"Da dove?",income_month:"Entrate questo mese",date:"Data",
+ addenv:"Aggiungi una busta",envname:"Nome della busta",limit:"Limite mensile",nolimit:"Nessun limite",leftof:"rimasti su",overby:"superato di",color:"Colore",
+ edittx:"Modifica voce",
+ qa:"Azioni rapide",qa_p:"Scrivi cosa vuoi fare…",goto:"Vai a",
+ year:"Anno",ms_first:"Prima spesa annotata",ms_s7:"7 giorni di fila annotati",ms_s30:"30 giorni di fila annotati",ms_bill:"Prima bolletta segnata come pagata",ms_g50:"Un obiettivo a metà strada",ms_g100:"Un obiettivo raggiunto",ms_debt:"Un debito saldato",ms_under7:"7 giorni di fila sotto la cifra sicura",ms_new:"Traguardo raggiunto",streak:"giorni di fila",
+ ex_keep:"Continua a esplorare",ex_empty:"Inizia vuoto",ex_backup:"Apri il mio backup",
+ move:"Passa a un altro dispositivo",move_p:"Crea un link privato con tutti i tuoi dati. Aprilo sull'altro telefono o computer. Chi ha il link vede i tuoi dati, quindi mandalo solo a te stesso.",copy:"Copia link",copied:"Copiato",import_q:"Aprire i dati di questo link su questo dispositivo? Sostituiscono quelli presenti.",move_file:"Funziona nell'app online. Qui usa invece Scarica un backup.",
+ unlock:"Sblocca la versione completa",code:"Codice dal tuo PDF",unlocked:"Versione completa sbloccata. Grazie!",badcode:"Il codice non corrisponde. Controlla il PDF.",demo_unlock:"Sblocca",
+ fullv:"Versione completa",
+},
+es:{income:"Ingresos",envelopes:"Sobres",milestones:"Logros",more:"Más",
+ help_safe:"Tu dinero menos todo lo que hay que pagar antes del cobro, repartido entre los días que quedan. Gasta esto o menos hoy y vas bien.",
+ help_log:"Escribe un importe y toca Añadir. Valen cifras aproximadas. Si algo cuesta más de lo seguro, la app te pide primero una pausa.",
+ help_three:"Tres tareas mínimas al día, en el orden que quieras. Ese es todo el sistema.",
+ help_coming:"Facturas y pagos de deudas que vencen antes de tu próximo cobro. Toca Pagada cuando el dinero haya salido.",
+ help_bills:"Añade cada factura una vez. Las que llegan cada 3 o 12 meses se pueden repartir: en cada cobro se aparta una parte pequeña para que nunca te pillen por sorpresa.",
+ help_debt:"Añade cada deuda con su interés y su pago mensual. La app muestra cuándo quedarás sin deudas a ese ritmo.",
+ help_goals:"Lo que apartas en cada cobro queda fuera de lo seguro y se suma a la meta cuando llega tu sueldo.",
+ help_env:"Cada categoría es un sobre. Ponle un límite mensual y la barra muestra lo que queda. ¿Te pasas? La app te pide una pausa.",
+ help_income:"Sueldo, trabajos extra, devoluciones, regalos: todo lo que entra. Se suma al saldo enseguida.",
+ help_month:"Gasto por día, facturas en su fecha y días de cobro en verde.",
+ help_ms:"Pequeños logros, guardados solos. ¿Te saltaste un día? Las rachas vuelven a empezar, sin culpa.",
+ help_wait:"Cosas que pausaste en vez de comprarlas. ¿Aún la quieres una semana después? Cómprala entonces.",
+ three:"Tres cosas pequeñas",t_log:"Anota lo gastado hoy",t_bal:"Revisa el saldo una vez",t_under:"Quédate por debajo de",sec30:"30 s",min1:"1 min",allday:"todo el día",
+ spread:"Repartir: apartar un poco en cada cobro",setaside:"apartado hasta ahora",calc_sink:"Apartado para facturas grandes",
+ impulse_t:"Una pequeña pausa",impulse_safe:"Es más de lo que puedes gastar hoy sin riesgo.",impulse_cap:"Esto supera tu límite mensual de",log_anyway:"Anotarlo igualmente",to_wait:"A mi lista de espera",
+ waitlist:"Lista de espera",buynow:"Comprado",remove:"Quitar",
+ addincome:"Añadir un ingreso",source:"¿De dónde?",income_month:"Ingresos este mes",date:"Fecha",
+ addenv:"Añadir un sobre",envname:"Nombre del sobre",limit:"Límite mensual",nolimit:"Sin límite",leftof:"quedan de",overby:"pasado por",color:"Color",
+ edittx:"Editar entrada",
+ qa:"Acciones rápidas",qa_p:"Escribe lo que quieres hacer…",goto:"Ir a",
+ year:"Año",ms_first:"Primer gasto anotado",ms_s7:"7 días seguidos anotando",ms_s30:"30 días seguidos anotando",ms_bill:"Primera factura marcada como pagada",ms_g50:"Una meta de ahorro a mitad",ms_g100:"Una meta de ahorro conseguida",ms_debt:"Una deuda pagada",ms_under7:"7 días seguidos por debajo de lo seguro",ms_new:"Logro conseguido",streak:"días seguidos",
+ ex_keep:"Seguir explorando",ex_empty:"Empezar vacío",ex_backup:"Abrir mi copia",
+ move:"Pasar a otro dispositivo",move_p:"Crea un enlace privado con todos tus datos. Ábrelo en tu otro móvil u ordenador. Quien tenga el enlace ve tus datos, así que envíatelo solo a ti.",copy:"Copiar enlace",copied:"Copiado",import_q:"¿Abrir los datos de este enlace en este dispositivo? Sustituyen lo que hay ahora.",move_file:"Esto funciona en la app online. Aquí usa Descargar una copia.",
+ unlock:"Desbloquear la versión completa",code:"Código de tu PDF",unlocked:"Versión completa desbloqueada. ¡Gracias!",badcode:"El código no coincide. Revisa el PDF.",demo_unlock:"Desbloquear",
+ fullv:"Versión completa",
+},
+pt:{income:"Entradas",envelopes:"Envelopes",milestones:"Marcos",more:"Mais",
+ help_safe:"O seu dinheiro menos tudo o que tem de ser pago antes do salário, dividido pelos dias que faltam. Gaste isto ou menos hoje e está tudo bem.",
+ help_log:"Escreva um valor e toque em Adicionar. Valores aproximados chegam. Se algo custar mais do que o seguro, a app pede primeiro uma pausa.",
+ help_three:"Três tarefas pequeninas por dia, pela ordem que quiser. É todo o sistema.",
+ help_coming:"Contas e prestações que vencem antes do próximo salário. Toque em Paga quando o dinheiro sair.",
+ help_bills:"Adicione cada conta uma vez. As que chegam de 3 em 3 ou de 12 em 12 meses podem ser repartidas: em cada salário põe-se de parte um pouco, para nunca o surpreenderem.",
+ help_debt:"Adicione cada dívida com a taxa de juro e a prestação. A app mostra quando fica sem dívidas a este ritmo.",
+ help_goals:"O valor que põe de parte em cada salário fica fora do seguro e vai para o objetivo quando o salário chega.",
+ help_env:"Cada categoria é um envelope. Dê-lhe um limite mensal e a barra mostra o que resta. Passou o limite? A app pede uma pausa.",
+ help_income:"Salário, biscates, reembolsos, presentes: tudo o que entra. É somado ao saldo de imediato.",
+ help_month:"Gastos por dia, contas na data de vencimento e dias de salário a verde.",
+ help_ms:"Pequenas vitórias, guardadas automaticamente. Falhou um dia? As sequências recomeçam, sem culpa.",
+ help_wait:"Coisas que pôs em pausa em vez de comprar. Ainda as quer uma semana depois? Compre então.",
+ three:"Três pequenas coisas",t_log:"Registar os gastos de hoje",t_bal:"Ver o saldo uma vez",t_under:"Ficar abaixo de",sec30:"30 s",min1:"1 min",allday:"o dia todo",
+ spread:"Repartir: pôr um pouco de parte em cada salário",setaside:"posto de parte até agora",calc_sink:"Posto de parte para contas grandes",
+ impulse_t:"Uma pequena pausa",impulse_safe:"É mais do que pode gastar hoje sem risco.",impulse_cap:"Isto passa o seu limite mensal de",log_anyway:"Registar na mesma",to_wait:"Pôr na minha lista de espera",
+ waitlist:"Lista de espera",buynow:"Comprei",remove:"Remover",
+ addincome:"Adicionar uma entrada",source:"De onde?",income_month:"Entradas este mês",date:"Data",
+ addenv:"Adicionar um envelope",envname:"Nome do envelope",limit:"Limite mensal",nolimit:"Sem limite",leftof:"restantes de",overby:"ultrapassado em",color:"Cor",
+ edittx:"Editar registo",
+ qa:"Ações rápidas",qa_p:"Escreva o que quer fazer…",goto:"Ir para",
+ year:"Ano",ms_first:"Primeiro gasto registado",ms_s7:"7 dias seguidos a registar",ms_s30:"30 dias seguidos a registar",ms_bill:"Primeira conta marcada como paga",ms_g50:"Um objetivo a meio caminho",ms_g100:"Um objetivo alcançado",ms_debt:"Uma dívida paga",ms_under7:"7 dias seguidos abaixo do valor seguro",ms_new:"Marco alcançado",streak:"dias seguidos",
+ ex_keep:"Continuar a explorar",ex_empty:"Começar vazio",ex_backup:"Abrir a minha cópia",
+ move:"Passar para outro dispositivo",move_p:"Cria um link privado com todos os seus dados. Abra-o no outro telemóvel ou computador. Quem tiver o link vê os seus dados, por isso envie-o só para si.",copy:"Copiar link",copied:"Copiado",import_q:"Abrir os dados deste link neste dispositivo? Substituem o que está aqui agora.",move_file:"Isto funciona na app online. Aqui use Descarregar uma cópia.",
+ unlock:"Desbloquear a versão completa",code:"Código do seu PDF",unlocked:"Versão completa desbloqueada. Obrigado!",badcode:"O código não corresponde. Veja o PDF.",demo_unlock:"Desbloquear",
+ fullv:"Versão completa",
+},
+nl:{income:"Inkomsten",envelopes:"Enveloppen",milestones:"Mijlpalen",more:"Meer",
+ help_safe:"Je geld min alles wat vóór de betaaldag betaald moet worden, verdeeld over de dagen die over zijn. Geef je vandaag dit of minder uit, dan zit je goed.",
+ help_log:"Typ een bedrag en tik op Toevoegen. Ruwe bedragen zijn prima. Kost iets meer dan veilig is, dan vraagt de app eerst om een pauze.",
+ help_three:"Drie piepkleine taken per dag, in elke volgorde. Dat is het hele systeem.",
+ help_coming:"Rekeningen en aflossingen die vóór je volgende betaaldag vallen. Tik op Betaald als het geld eraf is.",
+ help_bills:"Voeg elke rekening één keer toe. Rekeningen die elke 3 of 12 maanden komen kun je spreiden: elke betaaldag gaat er een klein deel opzij, zodat ze je nooit verrassen.",
+ help_debt:"Voeg elke schuld toe met rente en maandbedrag. De app laat zien wanneer je in dit tempo schuldenvrij bent.",
+ help_goals:"Wat je per betaaldag opzij zet, telt niet mee in het veilige bedrag en gaat naar het doel zodra je salaris binnen is.",
+ help_env:"Elke categorie is een envelop. Geef hem een maandlimiet en de balk laat zien wat er over is. Over de limiet? De app vraagt om een pauze.",
+ help_income:"Salaris, bijbaan, terugbetalingen, cadeaus: alles wat binnenkomt. Het gaat meteen bij je saldo.",
+ help_month:"Uitgaven per dag, rekeningen op hun vervaldatum en betaaldagen in groen.",
+ help_ms:"Kleine overwinningen, automatisch bewaard. Een dag gemist? Reeksen beginnen gewoon opnieuw, zonder schuldgevoel.",
+ help_wait:"Dingen die je pauzeerde in plaats van ze te kopen. Wil je het een week later nog steeds? Koop het dan.",
+ three:"Drie kleine dingen",t_log:"Noteer wat je vandaag uitgaf",t_bal:"Check één keer je saldo",t_under:"Blijf vandaag onder",sec30:"30 sec",min1:"1 min",allday:"hele dag",
+ spread:"Spreiden: elke betaaldag een beetje opzij zetten",setaside:"tot nu toe opzij gezet",calc_sink:"Opzij gezet voor grote rekeningen",
+ impulse_t:"Even pauze",impulse_safe:"Dit is meer dan je vandaag veilig kunt uitgeven.",impulse_cap:"Hiermee ga je over je maandlimiet voor",log_anyway:"Toch noteren",to_wait:"Op mijn wachtlijst",
+ waitlist:"Wachtlijst",buynow:"Gekocht",remove:"Verwijderen",
+ addincome:"Inkomsten toevoegen",source:"Waarvandaan?",income_month:"Inkomsten deze maand",date:"Datum",
+ addenv:"Envelop toevoegen",envname:"Naam van de envelop",limit:"Maandlimiet",nolimit:"Geen limiet",leftof:"over van",overby:"over de limiet met",color:"Kleur",
+ edittx:"Invoer bewerken",
+ qa:"Snelle acties",qa_p:"Typ wat je wilt doen…",goto:"Ga naar",
+ year:"Jaar",ms_first:"Eerste uitgave genoteerd",ms_s7:"7 dagen op rij genoteerd",ms_s30:"30 dagen op rij genoteerd",ms_bill:"Eerste rekening als betaald gemarkeerd",ms_g50:"Een spaardoel halverwege",ms_g100:"Een spaardoel gehaald",ms_debt:"Een schuld afbetaald",ms_under7:"7 dagen op rij onder het veilige bedrag",ms_new:"Mijlpaal gehaald",streak:"dagen op rij",
+ ex_keep:"Verder rondkijken",ex_empty:"Leeg beginnen",ex_backup:"Mijn back-up openen",
+ move:"Naar een ander apparaat",move_p:"Maakt een privélink met al je gegevens. Open hem op je andere telefoon of computer. Wie de link heeft, ziet je gegevens, dus stuur hem alleen naar jezelf.",copy:"Link kopiëren",copied:"Gekopieerd",import_q:"De gegevens uit deze link op dit apparaat openen? Ze vervangen wat er nu staat.",move_file:"Dit werkt in de online app. Gebruik hier Back-up downloaden.",
+ unlock:"Volledige versie ontgrendelen",code:"Code uit je PDF",unlocked:"Volledige versie ontgrendeld. Dank je!",badcode:"Die code klopt niet. Kijk in de PDF.",demo_unlock:"Ontgrendelen",
+ fullv:"Volledige versie",
+}};
+for(const k in EXTRA)Object.assign(L[k],EXTRA[k]);
+const LANGS=Object.keys(L);
+const CURS=["USD","EUR","GBP","CAD","AUD","NZD","CHF","SEK","NOK","DKK","PLN","BRL","MXN","ZAR","INR","JPY","TRY"];
+const DEF_CATS=[["food","#e08a5c"],["coffee","#b0855e"],["groceries","#6aa37f"],["transport","#5f8fc2"],["fun","#b37cc9"],["home","#c9a54b"],["other","#9a948d"]];
+const PALETTE=["#e08a5c","#b0855e","#6aa37f","#5f8fc2","#b37cc9","#c9a54b","#9a948d","#d46a8c","#4fa3a5","#7d8b3a"];
+const FREQS=["weekly","biweekly","semimonthly","monthly","quarterly","yearly","once"];
+const PERIOD={weekly:7,biweekly:14,semimonthly:15,monthly:30};
+const UNLOCK_HASH="f4e68b6419fce47ebac4933b8ce126d8752c0f8365497a915861518014bea926";
+
+/* ---------- state ---------- */
+let S=load();
+let view="today",modal=null,showCalc=false,monthOff=0,onboardStep=0,yearMode=false,openHelp={},qaText="";
+function blank(){
+  const lang=LANGS.find(l=>(navigator.language||"en").toLowerCase().startsWith(l))||"en";
+  let dark=false;try{dark=matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}
+  return {v:1,lang,cur:guessCur(lang),theme:dark?"dark":"light",focus:false,onboarded:false,example:false,exHide:false,unlocked:false,
+    balance:0,balanceAt:Date.now(),cushion:0,nextPay:iso(addDays(today(),14)),payFreq:"biweekly",payAmt:0,
+    cats:DEF_CATS.map(([k,c])=>({k,c,cap:0})),bills:[],debts:[],goals:[],tx:[],wait:[],brain:"",done:{},ms:{},days:{}};
+}
+function guessCur(lang){return {de:"EUR",fr:"EUR",it:"EUR",es:"EUR",pt:"EUR",nl:"EUR"}[lang]||"USD";}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return migrate(s);}catch(e){}return blank();}
+function migrate(s){const b=Object.assign(blank(),s);if(!Array.isArray(b.cats)||!b.cats.length)b.cats=blank().cats;
+  for(const d in b.done)if(typeof b.done[d]!=="object")b.done[d]={log:1};return b;}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function t(k){return (L[S.lang]&&L[S.lang][k])||L.en[k]||k;}
+function uid(){return Math.random().toString(36).slice(2,10);}
+function isFull(){return BUILD_FULL||!DEMO||S.unlocked;}
+
+/* ---------- dates & money ---------- */
+function today(){const d=new Date();d.setHours(0,0,0,0);return d;}
+function parse(s){const [y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1);}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function addMonths(d,n){const x=new Date(d);const day=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+n);const last=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(day,last));return x;}
+function step(d,f){
+  if(f==="weekly")return addDays(d,7);if(f==="biweekly")return addDays(d,14);
+  if(f==="semimonthly")return d.getDate()<15?new Date(d.getFullYear(),d.getMonth(),Math.min(d.getDate()+15,28)):addMonths(new Date(d.getFullYear(),d.getMonth(),Math.max(d.getDate()-15,1)),1);
+  if(f==="monthly")return addMonths(d,1);if(f==="quarterly")return addMonths(d,3);if(f==="yearly")return addMonths(d,12);return null;}
+function daysBetween(a,b){return Math.round((b-a)/864e5);}
+function money(n,dec){try{const z=dec===0||S.cur==="JPY";return new Intl.NumberFormat(L[S.lang].loc,{style:"currency",currency:S.cur,maximumFractionDigits:z?0:2,minimumFractionDigits:z?0:2}).format(n);}catch(e){return (+n).toFixed(2);}}
+function fdate(d,o){return new Intl.DateTimeFormat(L[S.lang].loc,o||{day:"numeric",month:"short"}).format(d);}
+function num(v){if(typeof v==="number")return v;v=String(v||"").trim().replace(/\s/g,"");if(/,\d{1,2}$/.test(v))v=v.replace(/\./g,"").replace(",",".");else v=v.replace(/,/g,"");const n=parseFloat(v);return isFinite(n)?n:0;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function lc(s){return S.lang==="de"?s:s.toLowerCase();}
+
+/* ---------- categories / envelopes ---------- */
+function cat(k){return S.cats.find(c=>c.k===k)||{k,c:"#9a948d",cap:0};}
+function catName(k){const c=cat(k);return c.name||t("c_"+k);}
+function monthKey(d){return iso(d).slice(0,7);}
+function catMonth(k,mk){mk=mk||monthKey(today());return S.tx.filter(x=>x.kind==="spend"&&x.cat===k&&x.day.slice(0,7)===mk).reduce((a,x)=>a+x.amt,0);}
+
+/* ---------- the maths ---------- */
+function occurrences(startIso,freq,from,to){const out=[];let d=parse(startIso);let g=0;
+  while(d<to&&g++<500){if(d>=from)out.push(new Date(d));if(freq==="once")break;const n=step(d,freq);if(!n)break;d=n;}return out;}
+function currentBalance(){return S.balance-S.tx.filter(x=>x.at>S.balanceAt).reduce((a,x)=>a+x.amt,0);}
+function isSpread(b){return b.spread&&(b.freq==="quarterly"||b.freq==="yearly");}
+function sinkShare(b,T,pay){ // money to set aside this pay period for a spread bill not due before payday
+  const due=parse(b.next);if(due<pay)return 0;
+  const P=PERIOD[S.payFreq]||14;const n=Math.max(1,Math.ceil(daysBetween(T,due)/P));
+  return Math.max(0,(b.amt-(b.fund||0)))/n;}
+function calc(){
+  const T=today(),pay=parse(S.nextPay),Ti=iso(T);
+  const days=Math.max(1,daysBetween(T,pay));
+  const spentToday=S.tx.filter(x=>x.kind==="spend"&&x.day===Ti).reduce((a,x)=>a+x.amt,0);
+  const balNow=currentBalance();const balStart=balNow+spentToday;
+  let bills=0,sink=0;const upcoming=[];
+  S.bills.forEach(b=>{const occ=occurrences(b.next,b.freq,new Date(0),pay);
+    occ.forEach(d=>{bills+=b.amt;upcoming.push({type:"bill",id:b.id,name:b.name,amt:b.amt,date:d});});
+    if(isSpread(b)&&!occ.length)sink+=(b.fund||0)+sinkShare(b,T,pay);});
+  let debt=0;
+  S.debts.forEach(dt=>{if(dt.bal<=0)return;occurrences(dt.next,"monthly",new Date(0),pay).forEach(d=>{const a=Math.min(dt.min,dt.bal);debt+=a;upcoming.push({type:"debt",id:dt.id,name:dt.name,amt:a,date:d});});});
+  const goals=S.goals.filter(g=>g.saved<g.target).reduce((a,g)=>a+Math.min(g.per||0,g.target-g.saved),0);
+  const free=balStart-bills-debt-sink-goals-(S.cushion||0);
+  const daily=free/days;const left=daily-spentToday;
+  upcoming.sort((a,b)=>a.date-b.date);
+  return {days,pay,spentToday,balNow,balStart,bills,debt,sink,goals,free,daily,left,upcoming};
+}
+function monthlyEquiv(a,f){return {weekly:a*52/12,biweekly:a*26/12,semimonthly:a*2,monthly:a,quarterly:a/3,yearly:a/12,once:0}[f]||0;}
+function payoff(bal,apr,pmt){if(bal<=0)return 0;const r=apr/1200;if(pmt<=bal*r+0.005)return null;let m=0;while(bal>0.005&&m<1200){bal=bal*(1+r)-pmt;m++;}return m;}
+
+/* ---------- actions ---------- */
+function spendCount(){return S.tx.filter(x=>x.kind==="spend").length;}
+function addTx(kind,amt,c,note,ref,day){
+  if(!isFull()&&kind==="spend"&&spendCount()>=DEMO_LIMIT){toast(t("demo_full"));return false;}
+  S.tx.push({id:uid(),kind,amt,cat:c,note:note||"",ref:ref||null,day:day||iso(today()),at:Date.now()});persist();return true;}
+function setBalance(v){S.balance=v;S.balanceAt=Date.now();doneTask("bal");persist();}
+function doneTask(k){const T=iso(today());S.done[T]=S.done[T]||{};S.done[T][k]=1;}
+function payBill(id){const b=S.bills.find(x=>x.id===id);if(!b)return;addTx("bill",b.amt,"bill",b.name,id);b.fund=0;
+  const n=step(parse(b.next),b.freq);if(n)b.next=iso(n);else S.bills=S.bills.filter(x=>x.id!==id);persist();}
+function payDebt(id,amt){const d=S.debts.find(x=>x.id===id);if(!d)return;addTx("debt",amt,"bill",d.name,id);
+  const r=d.apr/1200;d.bal=Math.max(0,Math.round((d.bal*(1+r)-amt)*100)/100);d.next=iso(step(parse(d.next),"monthly"));persist();}
+function checkPayday(){if(S.onboarded&&!S.example&&parse(S.nextPay)<=today()&&!modal)modal={type:"payday"};}
+function receivePay(amt){const T=today(),pay=parse(S.nextPay);
+  S.bills.forEach(b=>{if(isSpread(b))b.fund=(b.fund||0)+sinkShare(b,addDays(pay,-(PERIOD[S.payFreq]||14)),pay);});
+  if(amt>0)addTx("income",-amt,"income",t("payday"),null);
+  S.goals.forEach(g=>{if(g.per&&g.saved<g.target){const m=Math.min(g.per,g.target-g.saved);g.saved+=m;}});
+  let n=pay;while(n<=T)n=step(n,S.payFreq)||addDays(n,30);S.nextPay=iso(n);persist();}
+const EX={
+ en:["Rent","Phone","Internet","Streaming","Car insurance","Gym","Credit card","Car loan","Emergency fund","Holiday"],
+ de:["Miete","Handy","Internet","Streaming","Kfz-Versicherung","Fitnessstudio","Kreditkarte","Autokredit","Notgroschen","Urlaub"],
+ fr:["Loyer","Téléphone","Internet","Streaming","Assurance auto","Salle de sport","Carte de crédit","Crédit auto","Épargne de secours","Vacances"],
+ it:["Affitto","Telefono","Internet","Streaming","Assicurazione auto","Palestra","Carta di credito","Prestito auto","Fondo emergenze","Vacanze"],
+ es:["Alquiler","Móvil","Internet","Streaming","Seguro del coche","Gimnasio","Tarjeta de crédito","Préstamo del coche","Fondo de emergencia","Vacaciones"],
+ pt:["Renda","Telemóvel","Internet","Streaming","Seguro do carro","Ginásio","Cartão de crédito","Crédito automóvel","Fundo de emergência","Férias"],
+ nl:["Huur","Telefoon","Internet","Streaming","Autoverzekering","Sportschool","Creditcard","Autolening","Noodfonds","Vakantie"]};
+function loadExample(){
+  const T=today();const k=n=>iso(addDays(T,n));const N=EX[S.lang]||EX.en;const at=Date.now();
+  const tx=[];[[-1,"food",14.2],[-1,"groceries",41.6],[-2,"coffee",3.8],[-2,"transport",2.9],[-3,"fun",18],[-4,"groceries",27.4],[-5,"coffee",4.2],[-6,"home",12.5]].forEach(([d,c,a])=>tx.push({id:uid(),kind:"spend",amt:a,cat:c,note:"",day:k(d),at:at-1e9}));
+  tx.push({id:uid(),kind:"spend",amt:4.5,cat:"coffee",note:"",day:k(0),at},{id:uid(),kind:"spend",amt:23.8,cat:"groceries",note:"",day:k(0),at});
+  Object.assign(S,{onboarded:true,example:true,exHide:false,balance:1868.3,balanceAt:at-1,cushion:100,payAmt:2160,payFreq:"biweekly",nextPay:k(9),
+   cats:DEF_CATS.map(([kk,c])=>({k:kk,c,cap:{food:180,coffee:40,groceries:420,fun:120}[kk]||0})),
+   bills:[{id:uid(),name:N[0],amt:950,freq:"monthly",next:k(24)},{id:uid(),name:N[1],amt:45,freq:"monthly",next:k(3)},{id:uid(),name:N[2],amt:39,freq:"monthly",next:k(6)},{id:uid(),name:N[3],amt:15.99,freq:"monthly",next:k(1)},{id:uid(),name:N[4],amt:186,freq:"quarterly",next:k(40),spread:true,fund:62},{id:uid(),name:N[5],amt:12,freq:"weekly",next:k(2)}],
+   debts:[{id:uid(),name:N[6],bal:2350,start:3100,apr:24.9,min:120,next:k(5)},{id:uid(),name:N[7],bal:6400,start:9000,apr:6.5,min:210,next:k(12)}],
+   goals:[{id:uid(),name:N[8],target:1000,saved:520,per:50},{id:uid(),name:N[9],target:600,saved:135,per:25}],
+   tx,wait:[],brain:"",done:{},ms:{},days:{}});persist();}
+
+/* ---------- milestones ---------- */
+const MS=["first","s7","s30","bill","g50","g100","debt","under7"];
+function streak(){const logged=new Set(S.tx.filter(x=>x.kind==="spend").map(x=>x.day));for(const d in S.done)if(S.done[d].log)logged.add(d);
+  let d=today();if(!logged.has(iso(d)))d=addDays(d,-1);let n=0;while(logged.has(iso(d))&&n<999){n++;d=addDays(d,-1);}return n;}
+function underStreak(){let n=0,d=addDays(today(),-1);while(S.days[iso(d)]&&S.days[iso(d)].u&&n<999){n++;d=addDays(d,-1);}return n;}
+function checkMs(){if(S.example)return;const st=streak(),T=iso(today());
+  const c={first:S.tx.some(x=>x.kind==="spend"),s7:st>=7,s30:st>=30,bill:S.tx.some(x=>x.kind==="bill"),
+    g50:S.goals.some(g=>g.target&&g.saved>=g.target/2),g100:S.goals.some(g=>g.target&&g.saved>=g.target),
+    debt:S.debts.some(d=>d.start>0&&d.bal<=0),under7:underStreak()>=7};
+  let fresh=null;MS.forEach(k=>{if(c[k]&&!S.ms[k]){S.ms[k]=T;fresh=k;}});if(fresh){persist();setTimeout(()=>toast("★ "+t("ms_new")+": "+t("ms_"+fresh)),300);}}
+function recordDay(c){const T=iso(today());S.days[T]={d:Math.round(c.daily*100)/100,u:c.spentToday<=Math.max(0,c.daily)?1:0};}
+
+/* ---------- icons ---------- */
+const I={
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ bills:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
+ income:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>',
+ envelopes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+ debt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>',
+ goals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>',
+ month:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ milestones:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+ settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'};
+const VIEWS=["today","bills","income","envelopes","debt","goals","month","milestones","settings"];
+const TABS=["today","bills","envelopes","month","more"];
+
+/* ---------- render ---------- */
+const root=document.getElementById("root");
+function render(){
+  document.documentElement.dataset.theme=S.theme;document.documentElement.lang=S.lang;
+  const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=S.theme==="dark"?"#17151a":"#f6f1ea";
+  if(!S.onboarded){root.innerHTML=onboarding()+(modal?renderModal():"");bind();return;}
+  checkPayday();checkMs();
+  const nav=VIEWS.map(v=>`<button class="navbtn ${view===v?"on":""}" data-go="${v}">${I[v]}<span>${t(v)}</span></button>`).join("");
+  const tabs=TABS.map(v=>`<button class="${view===v||(v==="more"&&!TABS.includes(view))?"on":""}" ${v==="more"?'data-act="more"':`data-go="${v}"`}>${I[v]}<span>${t(v)}</span></button>`).join("");
+  const bar=!isFull()?`<div class="demo">${t("demo_bar")} · ${Math.max(0,DEMO_LIMIT-spendCount())}/${DEMO_LIMIT} <button class="btn small" data-act="unlockOpen" style="margin-left:8px">${t("demo_unlock")}</button></div>`:"";
+  const ex=S.example&&!S.exHide?`<div class="demo">${t("example_on")} <span class="exb"><button class="btn small ghost" data-act="exKeep">${t("ex_keep")}</button><button class="btn small" data-act="clearExample">${t("ex_empty")}</button><label class="btn small line" style="cursor:pointer">${t("ex_backup")}<input type="file" class="restore" accept=".json,application/json" hidden></label></span></div>`:"";
+  root.innerHTML=`${bar}${ex}<div class="app ${S.focus?"focus":""}"><nav class="side"><div class="brand"><div class="logo serif">V</div><div><b>Velmorine</b><small>${t("app")}</small></div></div>${nav}
+   <button class="navbtn" data-act="qa" style="margin-top:auto"><span class="kbd">Ctrl K</span><span>${t("qa")}</span></button></nav>
+  <main>${({today:vToday,bills:vBills,income:vIncome,envelopes:vEnv,debt:vDebt,goals:vGoals,month:vMonth,milestones:vMs,settings:vSettings})[view]()}
+  <p class="note">${t("notadvice")} · Velmorine</p></main></div>
+  <div class="tabs">${tabs}</div>${modal?renderModal():""}`;
+  bind();
+}
+function H(title,help,extra){const o=openHelp[help];return `<div class="h2row"><h2>${title}</h2>${help?`<button class="help ${o?"on":""}" data-help="${help}" aria-label="?">?</button>`:""}${extra||""}</div>${o?`<p class="helpnote">${t(help)}</p>`:""}`;}
+function header(title){
+  const h=new Date().getHours();const g=h<12?t("hello_m"):h<18?t("hello_a"):t("hello_e");
+  return `<div class="top"><div><div class="date">${fdate(new Date(),{weekday:"long",day:"numeric",month:"long"})}</div><h1 class="serif">${title||g}</h1></div>
+  <div class="tools"><button class="chip" data-act="qa" title="Ctrl K">⌘ ${t("qa")}</button><button class="chip" data-act="focus">${S.focus?"◉":"○"} ${t("focus")}</button><button class="chip" data-act="theme" aria-label="${t("theme")}">${S.theme==="dark"?"☀":"☾"}</button></div></div>`;
+}
+function vToday(){
+  const c=calc();const T=iso(today());recordDay(c);persist();
+  const pct=c.daily>0?Math.min(100,Math.max(0,c.spentToday/c.daily*100)):100;
+  const dn=S.done[T]||{};const loggedToday=S.tx.some(x=>x.kind==="spend"&&x.day===T)||dn.log;
+  const tasks=[["log",t("t_log"),t("sec30"),loggedToday,"focusLog"],["bal",t("t_bal"),t("min1"),!!dn.bal,"fixbal"],["under",t("t_under")+" "+money(Math.max(0,c.daily)),t("allday"),!!dn.under,null]];
+  const soon=c.upcoming.find(u=>daysBetween(today(),u.date)<=2);
+  const firstOpen=tasks.find(x=>!x[3]);
+  const one=firstOpen?[firstOpen[1],firstOpen[4]]:soon?[t("check_bills"),"goBills"]:[t("all_good"),null];
+  const todays=S.tx.filter(x=>x.day===T&&x.kind==="spend").slice().reverse();
+  const quick=[["coffee",4],["food",12],["groceries",30],["transport",3]];
+  return header()+`
+  <div class="one"><div class="n">1</div><div style="flex:1;min-width:0"><small>${t("onething")}</small><b>${esc(one[0])}</b></div>${one[1]?`<button class="btn small" data-act="${one[1]}">${one[1]==="focusLog"?t("log"):one[1]==="fixbal"?t("fixbal"):t("bills")}</button>`:""}</div>
+  <div class="grid">
+   <section class="card hero"><div>
+     ${H(t("safe"),"help_safe")}
+     <div class="big serif ${c.left<0?"neg":""}">${money(c.left)}</div>
+     <div class="sub">${c.left>=0?`${money(c.left)} ${t("safe_left")} ${money(Math.max(0,c.daily))}`:`${money(-c.left)} ${t("over")}`}</div>
+     <div class="bar"><i class="${c.spentToday>c.daily?"over":""}" style="width:${100-pct}%"></i></div>
+     <div class="sub">${money(Math.max(0,c.free),0)} ${t("until")} ${fdate(c.pay,{weekday:"short",day:"numeric",month:"short"})} · ${c.days} d</div>
+     <p><button class="btn small line" data-act="calc">${t("howcalc")}</button> <button class="btn small line" data-act="fixbal">${t("fixbal")}</button></p>
+     ${showCalc?`<div class="kv" style="margin-top:10px">
+       <span>${t("calc_bal")}</span><span>${money(c.balStart)}</span>
+       <span>− ${t("calc_bills")}</span><span class="minus">${money(c.bills)}</span>
+       <span>− ${t("calc_debt")}</span><span class="minus">${money(c.debt)}</span>
+       <span>− ${t("calc_sink")}</span><span class="minus">${money(c.sink)}</span>
+       <span>− ${t("calc_goals")}</span><span class="minus">${money(c.goals)}</span>
+       <span>− ${t("calc_buf")}</span><span class="minus">${money(S.cushion||0)}</span>
+       <span><b>= ${t("calc_free")}</b></span><span>${money(c.free)}</span>
+       <span>÷ ${t("calc_days")}</span><span>${c.days}</span>
+       <span><b>= ${t("perday")}</b></span><span>${money(c.daily)}</span></div>`:""}
+   </div>
+   <div>${H(t("log"),"help_log")}
+     <div class="amt"><input id="amt" inputmode="decimal" placeholder="0" aria-label="${t("amount")}"><button class="btn" data-act="log">${t("add")}</button></div>
+     <select id="cat" class="f" style="margin-top:8px" aria-label="${t("cat")}">${S.cats.map(x=>`<option value="${x.k}">${esc(catName(x.k))}</option>`).join("")}</select>
+     <input id="note" class="f" style="margin-top:8px" placeholder="${t("note")}">
+     <div class="quick">${quick.filter(([k])=>S.cats.some(x=>x.k===k)).map(([k,a])=>`<button class="chip" data-quick="${k}:${a}">+ ${esc(catName(k))} ${money(a,0)}</button>`).join("")}</div>
+   </div></section>
+   <section class="card">${H(t("three"),"help_three")}<div class="list">${tasks.map(([k,label,time,done,a])=>`<div class="item task ${done?"done":""}"><button class="check ${done?"on":""}" data-task="${k}" aria-label="${t("done")}">${done?"✓":""}</button><div class="t"><b>${esc(label)}</b></div><span class="muted">${time}</span>${a&&!done?`<button class="btn small ghost" data-act="${a}">→</button>`:""}</div>`).join("")}</div></section>
+   <section class="card">${H(t("spent_today"),"")}<div class="list">${todays.length?todays.map(x=>txRow(x)).join(""):`<div class="empty">${t("nothing_today")}</div>`}</div></section>
+   <section class="card hide-focus">${H(t("coming"),"help_coming")}<div class="list">${c.upcoming.length?c.upcoming.slice(0,6).map(u=>upRow(u)).join(""):`<div class="empty">${t("nothing_coming")}</div>`}</div></section>
+   <section class="card hide-focus">${H(t("waitlist"),"help_wait")}<div class="list">${S.wait.length?S.wait.map(w=>`<div class="item"><span class="dot" style="background:${cat(w.cat).c}"></span><div class="t"><b>${esc(w.note)||esc(catName(w.cat))}</b><small>${fdate(parse(w.day))} · ${daysBetween(parse(w.day),today())} d</small></div><span class="a">${money(w.amt)}</span><button class="btn small ghost" data-buy="${w.id}">${t("buynow")}</button><button class="x" data-unwait="${w.id}" aria-label="${t("remove")}">×</button></div>`).join(""):`<div class="empty">—</div>`}</div></section>
+   <section class="card hide-focus" style="grid-column:1/-1">${H(t("brain"),"")}<textarea id="brain" class="f" rows="3" placeholder="${t("brain_p")}" style="resize:vertical">${esc(S.brain)}</textarea></section>
+  </div>`;
+}
+function txRow(x){return `<div class="item click" data-edittx="${x.id}"><span class="dot" style="background:${cat(x.cat).c}"></span><div class="t"><b>${esc(x.note)||esc(catName(x.cat))}</b><small>${x.note?esc(catName(x.cat))+" · ":""}${new Date(x.at).toLocaleTimeString(L[S.lang].loc,{hour:"2-digit",minute:"2-digit"})}</small></div><span class="a">${money(x.amt)}</span><span class="x" aria-hidden="true">✎</span></div>`;}
+function upRow(u){const dd=daysBetween(today(),u.date);const tag=dd<0?`<span class="tag">${t("overdue")}</span>`:`<span class="tag ${dd>3?"ok":""}">${fdate(u.date)}</span>`;
+  return `<div class="item"><div class="t"><b>${esc(u.name)}</b><small>${u.type==="debt"?t("debt"):t("bills")}</small></div>${tag}<span class="a">${money(u.amt)}</span><button class="btn small ghost" data-${u.type==="debt"?"paydebt":"paybill"}="${u.id}">${t("paid")}</button></div>`;}
+function vBills(){
+  const per=S.bills.reduce((a,b)=>a+monthlyEquiv(b.amt,b.freq),0);
+  const list=S.bills.slice().sort((a,b)=>a.next.localeCompare(b.next));
+  return header(t("bills"))+`<section class="card">
+   ${H(t("bills"),"help_bills",`<button class="btn" data-act="addBill" style="margin-left:auto">+ ${t("addbill")}</button>`)}
+   <div class="muted">${money(per)} ${t("permonth")}</div>
+   <div class="list">${list.length?list.map(b=>{const d=parse(b.next);const dd=daysBetween(today(),d);
+     const sp=isSpread(b)?`<div class="prog"><i style="width:${Math.min(100,(b.fund||0)/b.amt*100)}%"></i></div><small>${money(b.fund||0)} ${t("setaside")}</small>`:"";
+     return `<div class="item"><div class="t"><b>${esc(b.name)}</b><small>${t("f_"+b.freq)} · ${t("due")} ${fdate(d,{weekday:"short",day:"numeric",month:"short"})}</small>${sp}</div>${dd<0?`<span class="tag">${t("overdue")}</span>`:""}<span class="a">${money(b.amt)}</span><button class="btn small ghost" data-paybill="${b.id}">${t("markpaid")}</button><button class="x" data-editbill="${b.id}" aria-label="${t("edit")}">✎</button></div>`}).join(""):`<div class="empty">${t("nothing_coming")}</div>`}</div></section>`;
+}
+function vIncome(){
+  const mk=monthKey(today());const inc=S.tx.filter(x=>x.kind==="income").slice().sort((a,b)=>b.day.localeCompare(a.day)||b.at-a.at);
+  const tot=inc.filter(x=>x.day.slice(0,7)===mk).reduce((a,x)=>a-x.amt,0);
+  return header(t("income"))+`<div class="grid"><section class="card">
+   ${H(t("income_month"),"help_income",`<button class="btn" data-act="addIncome" style="margin-left:auto">+ ${t("addincome")}</button>`)}
+   <div class="big serif" style="font-size:40px">${money(tot)}</div>
+   <div class="list">${inc.length?inc.slice(0,40).map(x=>`<div class="item click" data-edittx="${x.id}"><span class="dot" style="background:var(--good)"></span><div class="t"><b>${esc(x.note)||t("income")}</b><small>${fdate(parse(x.day),{weekday:"short",day:"numeric",month:"short"})}</small></div><span class="a" style="color:var(--good)">+${money(-x.amt)}</span><span class="x" aria-hidden="true">✎</span></div>`).join(""):`<div class="empty">—</div>`}</div></section>
+   <section class="card">${H(t("payday"),"")}<div class="kv"><span>${t("nextpay")}</span><span>${fdate(parse(S.nextPay),{weekday:"short",day:"numeric",month:"short"})}</span><span>${t("payfreq")}</span><span>${t("f_"+S.payFreq)}</span><span>${t("payamt")}</span><span>${money(S.payAmt||0)}</span></div><div class="acts"><button class="btn line small" data-go="settings">${t("edit")}</button></div></section></div>`;
+}
+function vEnv(){
+  const mk=monthKey(today());
+  return header(t("envelopes"))+`<section class="card">${H(fdate(today(),{month:"long",year:"numeric"}),"help_env",`<button class="btn" data-act="addEnv" style="margin-left:auto">+ ${t("addenv")}</button>`)}
+   <div class="list">${S.cats.map(x=>{const sp=catMonth(x.k,mk);const cap=x.cap||0;const pc=cap?Math.min(100,sp/cap*100):0;const over=cap&&sp>cap;
+    return `<div class="item"><span class="dot" style="background:${x.c}"></span><div class="t"><b>${esc(catName(x.k))}</b><small>${cap?(over?`${t("overby")} ${money(sp-cap)}`:`${money(cap-sp)} ${t("leftof")} ${money(cap)}`):t("nolimit")}</small>${cap?`<div class="prog"><i style="width:${pc}%;background:${over?"var(--bad)":x.c}"></i></div>`:""}</div><span class="a">${money(sp)}</span><button class="x" data-editenv="${x.k}" aria-label="${t("edit")}">✎</button></div>`}).join("")}</div></section>`;
+}
+function vDebt(){
+  const total=S.debts.reduce((a,d)=>a+d.bal,0);
+  return header(t("debt"))+`<section class="card">${H(t("total_debt"),"help_debt",`<button class="btn" data-act="addDebt" style="margin-left:auto">+ ${t("adddebt")}</button>`)}
+   <div class="big serif" style="font-size:40px">${money(total)}</div>
+   <div class="list">${S.debts.length?S.debts.map(d=>{const m=payoff(d.bal,d.apr,d.min);const start=d.start||d.bal;const pc=start?Math.max(0,Math.min(100,(1-d.bal/start)*100)):0;
+    const when=d.bal<=0?"★ "+t("goal_done"):m===null?`<span style="color:var(--bad)">${t("never")}</span>`:`${t("debtfree")} ${m} ${t("months")} (${fdate(addMonths(today(),m),{month:"short",year:"numeric"})})`;
+    return `<div class="item"><div class="t"><b>${esc(d.name)}</b><small>${d.apr}% · ${money(d.min)} / ${lc(t("month"))} · ${t("due")} ${fdate(parse(d.next))}</small><div class="prog"><i style="width:${pc}%"></i></div><small>${when}</small></div><span class="a">${money(d.bal)}</span>${d.bal>0?`<button class="btn small ghost" data-paydebt="${d.id}">${t("mpay")}</button>`:""}<button class="x" data-editdebt="${d.id}" aria-label="${t("edit")}">✎</button></div>`}).join(""):`<div class="empty">—</div>`}</div></section>`;
+}
+function vGoals(){
+  return header(t("goals"))+`<section class="card">${H(t("goals"),"help_goals",`<button class="btn" data-act="addGoal" style="margin-left:auto">+ ${t("addgoal")}</button>`)}
+   <div class="list">${S.goals.length?S.goals.map(g=>{const pc=g.target?Math.min(100,g.saved/g.target*100):0;
+    return `<div class="item"><div class="t"><b>${esc(g.name)}</b><small>${money(g.saved)} / ${money(g.target)} · ${g.saved>=g.target?"★ "+t("goal_done"):money(g.per||0)+" / "+lc(t("payday"))}</small><div class="prog"><i style="width:${pc}%"></i></div></div><span class="a">${Math.round(pc)}%</span><button class="btn small ghost" data-addgoal="${g.id}">${t("addmoney")}</button><button class="x" data-editgoal="${g.id}" aria-label="${t("edit")}">✎</button></div>`}).join(""):`<div class="empty">—</div>`}</div></section>`;
+}
+function vMonth(){
+  const toggle=`<div class="tools"><button class="chip ${!yearMode?"on":""}" data-act="mMonth">${t("month")}</button><button class="chip ${yearMode?"on":""}" data-act="mYear">${t("year")}</button></div>`;
+  if(yearMode){
+    const y=today().getFullYear()+monthOff;const rows=[];let mx=1;
+    for(let m=0;m<12;m++){const mk=y+"-"+String(m+1).padStart(2,"0");const f=k=>S.tx.filter(x=>x.kind===k&&x.day.slice(0,7)===mk).reduce((a,x)=>a+x.amt,0);
+      const r={m,sp:f("spend"),bi:f("bill")+f("debt"),inc:-f("income")};rows.push(r);mx=Math.max(mx,r.sp+r.bi,r.inc);}
+    const tot=rows.reduce((a,r)=>({sp:a.sp+r.sp,bi:a.bi+r.bi,inc:a.inc+r.inc}),{sp:0,bi:0,inc:0});
+    return header(t("month"))+`<section class="card">${H(String(y),"",`<span style="margin-left:auto"></span>${toggle}`)}
+     <div class="tools" style="margin-bottom:10px"><button class="chip" data-mo="-1">‹</button><button class="chip" data-mo="0">${t("today")}</button><button class="chip" data-mo="1">›</button></div>
+     <div class="kv" style="margin-bottom:14px"><span>${t("income")}</span><span style="color:var(--good)">${money(tot.inc)}</span><span>${t("envelopes")}</span><span>${money(tot.sp)}</span><span>${t("bills")} · ${t("debt")}</span><span>${money(tot.bi)}</span></div>
+     <div class="yr">${rows.map(r=>`<div class="yrow"><span class="ym">${fdate(new Date(y,r.m,1),{month:"short"})}</span><div class="ybar"><i style="width:${r.sp/mx*100}%;background:var(--accent)"></i><i style="width:${r.bi/mx*100}%;background:var(--warn)"></i></div><div class="ybar thin"><i style="width:${r.inc/mx*100}%;background:var(--good)"></i></div><span class="yv">${money(r.sp+r.bi,0)}</span></div>`).join("")}</div>
+     <p class="muted" style="margin-top:12px"><span style="color:var(--accent)">■</span> ${t("envelopes")} &nbsp; <span style="color:var(--warn)">■</span> ${t("bills")} · ${t("debt")} &nbsp; <span style="color:var(--good)">■</span> ${t("income")}</p></section>`;
+  }
+  const base=new Date(today().getFullYear(),today().getMonth()+monthOff,1);
+  const end=new Date(base.getFullYear(),base.getMonth()+1,1);
+  const first=addDays(base,-((base.getDay()+6)%7));const last=addDays(first,42);
+  const byDay={};const push=(d,n)=>{(byDay[iso(d)]=byDay[iso(d)]||[]).push(n)};
+  S.bills.forEach(b=>occurrences(b.next,b.freq,first,last).forEach(d=>push(d,b.name)));
+  S.debts.forEach(dt=>dt.bal>0&&occurrences(dt.next,"monthly",first,last).forEach(d=>push(d,dt.name)));
+  const pays=new Set();let p=parse(S.nextPay);for(let i=0;i<12&&p&&p<last;i++){pays.add(iso(p));p=step(p,S.payFreq);}
+  const spent={};S.tx.filter(x=>x.kind==="spend").forEach(x=>spent[x.day]=(spent[x.day]||0)+x.amt);
+  const mk=monthKey(base);
+  const mSpent=S.tx.filter(x=>x.kind==="spend"&&x.day.slice(0,7)===mk).reduce((a,x)=>a+x.amt,0);
+  const mBills=S.tx.filter(x=>(x.kind==="bill"||x.kind==="debt")&&x.day.slice(0,7)===mk).reduce((a,x)=>a+x.amt,0);
+  const dows=[...Array(7)].map((_,i)=>fdate(addDays(new Date(2024,0,1),i),{weekday:"short"}));
+  let cells="";for(let i=0;i<42;i++){const d=addDays(first,i);const k=iso(d);
+    cells+=`<div class="d ${d.getMonth()!==base.getMonth()?"o":""} ${k===iso(today())?"today":""} ${pays.has(k)?"pay":""}"><span class="n">${d.getDate()}</span>${spent[k]?`<span class="s">${money(spent[k],0)}</span>`:""}${(byDay[k]||[]).map(n=>`<span class="b">• ${esc(n)}</span>`).join("")}${(byDay[k]||[]).length?'<span class="bd"></span>':""}</div>`;}
+  return header(t("month"))+`<section class="card">${H(fdate(base,{month:"long",year:"numeric"}),"help_month",`<span style="margin-left:auto"></span>${toggle}`)}
+   <div class="top" style="margin:0 0 12px"><div class="muted">${t("spent_month")}: <b>${money(mSpent)}</b> · ${t("bills_month")}: <b>${money(mBills)}</b></div>
+   <div class="tools"><button class="chip" data-mo="-1">‹</button><button class="chip" data-mo="0">${t("today")}</button><button class="chip" data-mo="1">›</button></div></div>
+   <div class="cal">${dows.map(d=>`<div class="h">${d}</div>`).join("")}${cells}</div>
+   <p class="muted" style="margin-top:12px"><span class="tag ok">${t("payday")}</span> &nbsp;<span style="color:var(--warn)">• ${t("bills")}</span></p></section>`;
+}
+function vMs(){const st=streak();
+  return header(t("milestones"))+`<section class="card">${H(t("milestones"),"help_ms")}
+   <div class="big serif" style="font-size:44px">${st} <span style="font-size:18px" class="muted">${t("streak")}</span></div>
+   <div class="msgrid">${MS.map(k=>`<div class="ms ${S.ms[k]?"on":""}"><span class="star">${S.ms[k]?"★":"☆"}</span><b>${t("ms_"+k)}</b><small>${S.ms[k]?fdate(parse(S.ms[k]),{day:"numeric",month:"short",year:"numeric"}):"—"}</small></div>`).join("")}</div></section>`;
+}
+function vSettings(){
+  const online=/^https?:/.test(location.protocol);
+  return header(t("settings"))+`<div class="grid">
+  <section class="card">${H(t("payday"),"")}
+   <label class="l">${t("nextpay")}</label><input type="date" class="f" id="s_nextPay" value="${S.nextPay}">
+   <label class="l">${t("payfreq")}</label><select class="f" id="s_payFreq">${["weekly","biweekly","semimonthly","monthly"].map(f=>`<option value="${f}" ${S.payFreq===f?"selected":""}>${t("f_"+f)}</option>`).join("")}</select>
+   <label class="l">${t("payamt")}</label><input class="f" id="s_payAmt" inputmode="decimal" value="${S.payAmt||""}">
+   <label class="l">${t("cushion")}</label><input class="f" id="s_cushion" inputmode="decimal" value="${S.cushion||""}">
+   <div class="acts"><button class="btn" data-act="saveSettings">${t("save")}</button></div></section>
+  <section class="card">${H(t("language")+" · "+t("currency"),"")}
+   <label class="l">${t("language")}</label><select class="f" id="s_lang">${LANGS.map(l=>`<option value="${l}" ${S.lang===l?"selected":""}>${L[l].name}</option>`).join("")}</select>
+   <label class="l">${t("currency")}</label><select class="f" id="s_cur">${CURS.map(c=>`<option ${S.cur===c?"selected":""}>${c}</option>`).join("")}</select>
+   <p class="muted" style="margin-top:18px">${t("install")}</p>
+   ${!isFull()?`<label class="l">${t("unlock")}</label><div class="amt"><input id="s_code" class="f" placeholder="${t("code")}" autocomplete="off" style="font-size:16px"><button class="btn" data-act="unlock">${t("demo_unlock")}</button></div>`:`<p class="muted">✓ ${t("fullv")}</p>`}</section>
+  <section class="card" style="grid-column:1/-1">${H(t("backup"),"")}<p class="muted">${t("backup_p")}</p>
+   <div class="acts" style="justify-content:flex-start"><button class="btn" data-act="backup">${t("backup")}</button><label class="btn line" style="cursor:pointer">${t("restore")}<input type="file" class="restore" accept=".json,application/json" hidden></label><button class="btn line" data-act="move">${t("move")}</button><button class="btn danger" data-act="reset">${t("reset")}</button></div>
+   ${online?"":`<p class="muted">${t("move_file")}</p>`}</section></div>`;
+}
+
+/* ---------- modals ---------- */
+function field(id,label,val,type){return `<label class="l" for="${id}">${label}</label><input class="f" id="${id}" ${type==="date"?'type="date"':type==="text"?'type="text"':'inputmode="decimal"'} value="${esc(val==null?"":val)}">`;}
+function acts(del,saveAct){return `<div class="acts">${del?`<button class="btn danger" data-act="${del}">${t("del")}</button>`:""}<button class="btn line" data-act="close">${t("cancel")}</button><button class="btn" data-act="${saveAct}">${t("save")}</button></div>`;}
+function catSelect(id,sel){return `<select class="f" id="${id}">${S.cats.map(x=>`<option value="${x.k}" ${x.k===sel?"selected":""}>${esc(catName(x.k))}</option>`).join("")}</select>`;}
+function renderModal(){
+  const m=modal;let body="";
+  if(m.type==="fixbal")body=`<h3 class="serif">${t("fixbal_t")}</h3><p>${t("fixbal_p")}</p>${field("m_bal",t("calc_bal"),Math.round(currentBalance()*100)/100)}${acts(null,"saveBal")}`;
+  if(m.type==="bill"){const b=S.bills.find(x=>x.id===m.id)||{name:"",amt:"",freq:"monthly",next:iso(today()),spread:true};
+    body=`<h3 class="serif">${m.id?t("edit"):t("addbill")}</h3>${field("m_name",t("billname"),b.name,"text")}${field("m_amt",t("amount"),b.amt)}${field("m_next",t("nextdue"),b.next,"date")}
+    <label class="l">${t("repeat")}</label><select class="f" id="m_freq">${FREQS.map(f=>`<option value="${f}" ${b.freq===f?"selected":""}>${t("f_"+f)}</option>`).join("")}</select>
+    <label class="cb"><input type="checkbox" id="m_spread" ${b.spread!==false?"checked":""}> ${t("spread")} <small class="muted">(${t("f_quarterly")}, ${t("f_yearly")})</small></label>
+    ${acts(m.id?"delBill":null,"saveBill")}`;}
+  if(m.type==="debt"){const d=S.debts.find(x=>x.id===m.id)||{name:"",bal:"",apr:"",min:"",next:iso(today())};
+    body=`<h3 class="serif">${m.id?t("edit"):t("adddebt")}</h3>${field("m_name",t("debtname"),d.name,"text")}${field("m_bal",t("debtbal"),d.bal)}<div class="row"><div>${field("m_apr",t("apr"),d.apr)}</div><div>${field("m_min",t("minpay"),d.min)}</div></div>${field("m_next",t("nextdue"),d.next,"date")}${acts(m.id?"delDebt":null,"saveDebt")}`;}
+  if(m.type==="paydebt"){const d=S.debts.find(x=>x.id===m.id);body=`<h3 class="serif">${t("mpay")}</h3><p>${esc(d.name)}</p>${field("m_amt",t("amount"),Math.min(d.min,d.bal))}${acts(null,"savePayDebt")}`;}
+  if(m.type==="goal"){const g=S.goals.find(x=>x.id===m.id)||{name:"",target:"",saved:0,per:""};
+    body=`<h3 class="serif">${m.id?t("edit"):t("addgoal")}</h3>${field("m_name",t("goalname"),g.name,"text")}<div class="row"><div>${field("m_target",t("target"),g.target)}</div><div>${field("m_saved",t("saved"),g.saved)}</div></div>${field("m_per",t("perpay"),g.per)}${acts(m.id?"delGoal":null,"saveGoal")}`;}
+  if(m.type==="addgoal"){const g=S.goals.find(x=>x.id===m.id);body=`<h3 class="serif">${t("addmoney")}</h3><p>${esc(g.name)}</p>${field("m_amt",t("amount"),"")}${acts(null,"saveAddGoal")}`;}
+  if(m.type==="income"){const x=S.tx.find(y=>y.id===m.id)||{note:"",amt:0,day:iso(today())};
+    body=`<h3 class="serif">${m.id?t("edittx"):t("addincome")}</h3>${field("m_name",t("source"),x.note,"text")}${field("m_amt",t("amount"),x.amt?-x.amt:"")}${field("m_day",t("date"),x.day,"date")}${acts(m.id?"delTx":null,"saveIncome")}`;}
+  if(m.type==="tx"){const x=S.tx.find(y=>y.id===m.id);
+    body=`<h3 class="serif">${t("edittx")}</h3>${field("m_amt",t("amount"),x.amt)}<label class="l">${t("cat")}</label>${catSelect("m_cat",x.cat)}${field("m_name",t("note"),x.note,"text")}${field("m_day",t("date"),x.day,"date")}${acts("delTx","saveTx")}`;}
+  if(m.type==="env"){const x=m.k?cat(m.k):{k:"",c:PALETTE[S.cats.length%PALETTE.length],cap:0,name:""};const custom=!m.k||!DEF_CATS.some(d=>d[0]===m.k);
+    body=`<h3 class="serif">${m.k?t("edit"):t("addenv")}</h3>${custom?field("m_name",t("envname"),x.name||"","text"):`<p><b>${esc(catName(x.k))}</b></p>`}${field("m_cap",t("limit"),x.cap||"")}
+    <label class="l">${t("color")}</label><div class="sw">${PALETTE.map(c=>`<button class="swc ${c===x.c?"on":""}" data-sw="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div><input type="hidden" id="m_col" value="${x.c}">
+    ${acts(m.k&&custom?"delEnv":null,"saveEnv")}`;}
+  if(m.type==="impulse"){body=`<h3 class="serif">${t("impulse_t")}</h3><p>${m.why==="cap"?`${t("impulse_cap")} ${esc(catName(m.cat))}.`:t("impulse_safe")}</p><div class="big serif" style="font-size:40px">${money(m.amt)}</div>
+    <div class="acts"><button class="btn line" data-act="close">${t("cancel")}</button><button class="btn ghost" data-act="toWait">${t("to_wait")}</button><button class="btn" data-act="logAnyway">${t("log_anyway")}</button></div>`;}
+  if(m.type==="payday")body=`<h3 class="serif">${t("payday_t")}</h3><p>${t("payday_p")}</p>${field("m_amt",t("payamt"),S.payAmt||"")}<div class="acts"><button class="btn line" data-act="paySkip">${t("payday_skip")}</button><button class="btn" data-act="payAdd">${t("payday_add")}</button></div>`;
+  if(m.type==="reset")body=`<h3 class="serif">${t("reset")}</h3><p>${t("reset_q")}</p><div class="acts"><button class="btn line" data-act="close">${t("cancel")}</button><button class="btn danger" data-act="doReset">${t("del")}</button></div>`;
+  if(m.type==="unlock")body=`<h3 class="serif">${t("unlock")}</h3>${field("m_code",t("code"),"","text")}<div class="acts"><button class="btn line" data-act="close">${t("cancel")}</button><button class="btn" data-act="unlockModal">${t("demo_unlock")}</button></div>`;
+  if(m.type==="move")body=`<h3 class="serif">${t("move")}</h3><p>${t("move_p")}</p><textarea class="f" id="m_link" rows="4" readonly>${esc(m.link||"…")}</textarea><div class="acts"><button class="btn line" data-act="close">${t("cancel")}</button><button class="btn" data-act="copyLink">${t("copy")}</button></div>`;
+  if(m.type==="import")body=`<h3 class="serif">${t("move")}</h3><p>${t("import_q")}</p><div class="acts"><button class="btn line" data-act="close">${t("cancel")}</button><button class="btn" data-act="doImport">${t("restore")}</button></div>`;
+  if(m.type==="more")body=`<div class="moregrid">${VIEWS.filter(v=>!TABS.includes(v)).map(v=>`<button class="mbtn" data-go="${v}">${I[v]}<span>${t(v)}</span></button>`).join("")}<button class="mbtn" data-act="qa"><span class="kbd">⌘</span><span>${t("qa")}</span></button></div>`;
+  if(m.type==="qa")body=`<input class="f" id="qa" placeholder="${t("qa_p")}" value="${esc(qaText)}" autocomplete="off" style="font-size:17px"><div class="list qalist" id="qalist">${qaList()}</div>`;
+  return `<div class="modal" data-act="bg"><div class="sheet" role="dialog" aria-modal="true">${body}</div></div>`;
+}
+function qaItems(){return [
+  [t("log"),"focusLog"],[t("fixbal"),"fixbal"],[t("addbill"),"addBill"],[t("addincome"),"addIncome"],[t("addenv"),"addEnv"],[t("adddebt"),"addDebt"],[t("addgoal"),"addGoal"],
+  ...VIEWS.map(v=>[t("goto")+": "+t(v),"go:"+v]),[t("theme"),"theme"],[t("focus"),"focus"],[t("backup"),"backup"]];}
+function qaList(){const q=qaText.trim().toLowerCase();const it=qaItems().filter(([l])=>!q||l.toLowerCase().includes(q)).slice(0,9);
+  return it.map(([l,a],i)=>`<button class="item qa ${i===0?"first":""}" data-qa="${a}">${esc(l)}</button>`).join("")||`<div class="empty">—</div>`;}
+
+/* ---------- onboarding ---------- */
+function onboarding(){
+  const s=onboardStep;let b="";
+  if(s===0)b=`<h3 class="serif" style="font-size:28px">${t("welcome")}</h3><p>${t("welcome_p")}</p><label class="l">${t("step_lang")}</label><div class="langs">${LANGS.map(l=>`<button class="${S.lang===l?"on":""}" data-lang="${l}">${L[l].name}</button>`).join("")}</div>
+     <div class="acts" style="justify-content:space-between"><button class="btn line" data-act="example">${t("example")}</button><button class="btn" data-ob="1">${t("next")}</button></div>`;
+  if(s===1)b=`<h3 class="serif">${t("step_cur")}</h3><select class="f" id="o_cur">${CURS.map(c=>`<option ${S.cur===c?"selected":""}>${c}</option>`).join("")}</select>
+     <div class="acts"><button class="btn line" data-ob="0">${t("back")}</button><button class="btn" data-ob="2">${t("next")}</button></div>`;
+  if(s===2)b=`<h3 class="serif">${t("step_bal")}</h3><p>${t("step_bal_p")}</p><div class="amt"><input id="o_bal" inputmode="decimal" placeholder="0" value="${S.balance||""}"></div>
+     <div class="acts"><button class="btn line" data-ob="1">${t("back")}</button><button class="btn" data-ob="3">${t("next")}</button></div>`;
+  if(s===3)b=`<h3 class="serif">${t("step_pay")}</h3><input type="date" class="f" id="o_pay" value="${S.nextPay}">
+     <label class="l">${t("payfreq")}</label><select class="f" id="o_freq">${["weekly","biweekly","semimonthly","monthly"].map(f=>`<option value="${f}" ${S.payFreq===f?"selected":""}>${t("f_"+f)}</option>`).join("")}</select>
+     ${field("o_amt",t("payamt"),S.payAmt||"")}
+     <div class="acts"><button class="btn line" data-ob="2">${t("back")}</button><button class="btn" data-act="finish">${t("start")}</button></div>`;
+  return `${!isFull()?`<div class="demo">${t("demo_bar")}</div>`:""}<div class="modal" style="background:var(--bg)"><div class="sheet"><div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div>
+   <div class="brand" style="padding:0 0 14px"><div class="logo serif">V</div><div><b>Velmorine</b><small>${t("app")}</small></div></div>${b}</div></div>`;
+}
+
+/* ---------- events ---------- */
+const $=id=>document.getElementById(id);
+let toastT;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2800);}
+function on(sel,fn){root.querySelectorAll(sel).forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();fn(b,e);}));}
+function bind(){
+  on("[data-go]",b=>{view=b.dataset.go;showCalc=false;modal=null;render();scrollTo(0,0);});
+  on("[data-lang]",b=>{S.lang=b.dataset.lang;S.cur=guessCur(S.lang);persist();render();});
+  on("[data-ob]",b=>{saveOb();onboardStep=+b.dataset.ob;render();});
+  on("[data-quick]",b=>{const [k,a]=b.dataset.quick.split(":");tryLog(+a,k,"");});
+  on("[data-edittx]",b=>{const x=S.tx.find(y=>y.id===b.dataset.edittx);modal={type:x&&x.kind==="income"?"income":"tx",id:b.dataset.edittx};render();});
+  on("[data-paybill]",b=>{payBill(b.dataset.paybill);toast(t("paid"));render();});
+  on("[data-paydebt]",b=>{modal={type:"paydebt",id:b.dataset.paydebt};render();});
+  on("[data-editbill]",b=>{modal={type:"bill",id:b.dataset.editbill};render();});
+  on("[data-editdebt]",b=>{modal={type:"debt",id:b.dataset.editdebt};render();});
+  on("[data-editgoal]",b=>{modal={type:"goal",id:b.dataset.editgoal};render();});
+  on("[data-addgoal]",b=>{modal={type:"addgoal",id:b.dataset.addgoal};render();});
+  on("[data-editenv]",b=>{modal={type:"env",k:b.dataset.editenv};render();});
+  on("[data-sw]",b=>{$("m_col").value=b.dataset.sw;root.querySelectorAll(".swc").forEach(x=>x.classList.toggle("on",x===b));});
+  on("[data-help]",b=>{openHelp[b.dataset.help]=!openHelp[b.dataset.help];render();});
+  on("[data-task]",b=>{const T=iso(today());S.done[T]=S.done[T]||{};const k=b.dataset.task;S.done[T][k]=S.done[T][k]?0:1;persist();render();});
+  on("[data-buy]",b=>{const w=S.wait.find(x=>x.id===b.dataset.buy);if(w&&addTx("spend",w.amt,w.cat,w.note)){S.wait=S.wait.filter(x=>x!==w);persist();}render();});
+  on("[data-unwait]",b=>{S.wait=S.wait.filter(x=>x.id!==b.dataset.unwait);persist();render();});
+  on("[data-mo]",b=>{monthOff=+b.dataset.mo?monthOff+ +b.dataset.mo:0;render();});
+  on("[data-qa]",b=>runQa(b.dataset.qa));
+  on("[data-act]",(b,e)=>{if(b.dataset.act==="bg"&&e.target!==b)return;act(b.dataset.act);});
+  const amt=$("amt");if(amt)amt.onkeydown=e=>{if(e.key==="Enter")act("log");};
+  const br=$("brain");if(br)br.oninput=()=>{S.brain=br.value;persist();};
+  const sl=$("s_lang");if(sl)sl.onchange=()=>{S.lang=sl.value;persist();render();};
+  const sc=$("s_cur");if(sc)sc.onchange=()=>{S.cur=sc.value;persist();render();};
+  const qa=$("qa");if(qa){qa.focus();qa.setSelectionRange(qa.value.length,qa.value.length);qa.oninput=()=>{qaText=qa.value;$("qalist").innerHTML=qaList();on("#qalist [data-qa]",b=>runQa(b.dataset.qa));};
+    qa.onkeydown=e=>{if(e.key==="Enter"){const f=root.querySelector("#qalist [data-qa]");if(f)runQa(f.dataset.qa);}};}
+  root.querySelectorAll(".restore").forEach(rs=>rs.onchange=()=>{const f=rs.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.v!==1)throw 0;S=migrate(d);persist();toast(t("restored"));render();}catch(e){toast("✕");}};r.readAsText(f);});
+  if(modal&&modal.type!=="qa"){const first=root.querySelector(".sheet input:not([type=hidden]):not([type=checkbox])");if(first)first.focus();}
+}
+function runQa(a){modal=null;qaText="";if(a.startsWith("go:")){view=a.slice(3);render();scrollTo(0,0);return;}if(a==="focusLog"){view="today";render();}act(a);}
+function saveOb(){if($("o_cur"))S.cur=$("o_cur").value;if($("o_bal"))setBalance(num($("o_bal").value));
+  if($("o_pay")&&$("o_pay").value)S.nextPay=$("o_pay").value;if($("o_freq"))S.payFreq=$("o_freq").value;if($("o_amt"))S.payAmt=num($("o_amt").value);persist();}
+function v(id){return $(id)?$(id).value:"";}
+function tryLog(n,k,note){if(!(n>0))return;const c=calc();const capped=cat(k).cap>0&&catMonth(k)+n>cat(k).cap;
+  if(n>Math.max(0,c.left)||capped){modal={type:"impulse",amt:n,cat:k,note,why:n>Math.max(0,c.left)?"safe":"cap"};render();return;}
+  if(addTx("spend",n,k,note))toast(t("logged")+" · "+money(n));render();setTimeout(()=>$("amt")&&$("amt").focus(),0);}
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s.trim().toUpperCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function tryUnlock(code){try{if(await sha(code)===UNLOCK_HASH){S.unlocked=true;persist();modal=null;toast(t("unlocked"));render();}else toast(t("badcode"));}catch(e){toast(t("badcode"));}}
+function b64(bytes){let s="";bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");const r=atob(s);return Uint8Array.from(r,c=>c.charCodeAt(0));}
+async function pack(o){const raw=new TextEncoder().encode(JSON.stringify(o));if(window.CompressionStream){const z=await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer();return "z"+b64(new Uint8Array(z));}return "p"+b64(raw);}
+async function unpack(s){const bytes=unb64(s.slice(1));if(s[0]==="z"){const r=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();return JSON.parse(r);}return JSON.parse(new TextDecoder().decode(bytes));}
+let pendingImport=null;
+function act(a){
+  const T=iso(today());
+  switch(a){
+  case "log":tryLog(num(v("amt")),v("cat"),v("note").trim());break;
+  case "logAnyway":{const m=modal;modal=null;if(addTx("spend",m.amt,m.cat,m.note))toast(t("logged")+" · "+money(m.amt));render();break;}
+  case "toWait":{const m=modal;S.wait.push({id:uid(),amt:m.amt,cat:m.cat,note:m.note,day:T});modal=null;persist();toast(t("waitlist")+" ✓");render();break;}
+  case "focusLog":{view="today";modal=null;render();const e=$("amt");if(e){e.scrollIntoView({block:"center"});e.focus();}break;}
+  case "goBills":view="bills";render();break;
+  case "calc":showCalc=!showCalc;render();break;
+  case "focus":S.focus=!S.focus;persist();render();break;
+  case "theme":S.theme=S.theme==="dark"?"light":"dark";persist();render();break;
+  case "more":modal={type:"more"};render();break;
+  case "qa":qaText="";modal={type:"qa"};render();break;
+  case "fixbal":modal={type:"fixbal"};render();break;
+  case "saveBal":setBalance(num(v("m_bal")));modal=null;render();break;
+  case "addBill":view="bills";modal={type:"bill"};render();break;
+  case "saveBill":{const n=v("m_name").trim();const a2=num(v("m_amt"));if(!n||!(a2>0)||!v("m_next"))return toast("—");
+    const o={name:n,amt:a2,next:v("m_next"),freq:v("m_freq"),spread:$("m_spread").checked};
+    if(modal.id)Object.assign(S.bills.find(x=>x.id===modal.id),o);else S.bills.push(Object.assign({id:uid(),fund:0},o));modal=null;persist();render();break;}
+  case "delBill":S.bills=S.bills.filter(x=>x.id!==modal.id);modal=null;persist();render();break;
+  case "addDebt":view="debt";modal={type:"debt"};render();break;
+  case "saveDebt":{const n=v("m_name").trim();const b=num(v("m_bal"));if(!n||!(b>=0)||!v("m_next"))return toast("—");const o={name:n,bal:b,apr:num(v("m_apr")),min:num(v("m_min")),next:v("m_next")};
+    if(modal.id){const d=S.debts.find(x=>x.id===modal.id);Object.assign(d,o);if(b>(d.start||0))d.start=b;}else S.debts.push(Object.assign({id:uid(),start:b},o));modal=null;persist();render();break;}
+  case "delDebt":S.debts=S.debts.filter(x=>x.id!==modal.id);modal=null;persist();render();break;
+  case "savePayDebt":{const a2=num(v("m_amt"));if(a2>0)payDebt(modal.id,a2);modal=null;render();break;}
+  case "addGoal":view="goals";modal={type:"goal"};render();break;
+  case "saveGoal":{const n=v("m_name").trim();const tg=num(v("m_target"));if(!n||!(tg>0))return toast("—");const o={name:n,target:tg,saved:num(v("m_saved")),per:num(v("m_per"))};
+    if(modal.id)Object.assign(S.goals.find(x=>x.id===modal.id),o);else S.goals.push(Object.assign({id:uid()},o));modal=null;persist();render();break;}
+  case "delGoal":S.goals=S.goals.filter(x=>x.id!==modal.id);modal=null;persist();render();break;
+  case "saveAddGoal":{const a2=num(v("m_amt"));const g=S.goals.find(x=>x.id===modal.id);if(a2>0&&g){g.saved+=a2;addTx("goal",a2,"goal",g.name,g.id);}modal=null;persist();render();break;}
+  case "addIncome":view="income";modal={type:"income"};render();break;
+  case "saveIncome":{const a2=num(v("m_amt"));if(!(a2>0)||!v("m_day"))return toast("—");
+    if(modal.id)Object.assign(S.tx.find(x=>x.id===modal.id),{amt:-a2,note:v("m_name").trim(),day:v("m_day")});else addTx("income",-a2,"income",v("m_name").trim(),null,v("m_day"));modal=null;persist();render();break;}
+  case "saveTx":{const a2=num(v("m_amt"));if(!(a2>0)||!v("m_day"))return toast("—");Object.assign(S.tx.find(x=>x.id===modal.id),{amt:a2,cat:v("m_cat"),note:v("m_name").trim(),day:v("m_day")});modal=null;persist();render();break;}
+  case "delTx":S.tx=S.tx.filter(x=>x.id!==modal.id);modal=null;persist();render();break;
+  case "addEnv":view="envelopes";modal={type:"env"};render();break;
+  case "saveEnv":{const cap=num(v("m_cap"));const col=v("m_col");
+    if(modal.k){const x=cat(modal.k);x.cap=cap;x.c=col;if($("m_name")){const n=v("m_name").trim();if(n)x.name=n;}}
+    else{const n=v("m_name").trim();if(!n)return toast("—");S.cats.push({k:"e"+uid(),name:n,c:col,cap});}modal=null;persist();render();break;}
+  case "delEnv":S.tx.forEach(x=>{if(x.cat===modal.k)x.cat="other";});S.cats=S.cats.filter(x=>x.k!==modal.k);modal=null;persist();render();break;
+  case "payAdd":{const a2=num(v("m_amt"));if(a2>0)S.payAmt=a2;receivePay(a2);modal=null;render();break;}
+  case "paySkip":S.nextPay=iso(addDays(today(),1));modal=null;persist();render();break;
+  case "saveSettings":{if(v("s_nextPay"))S.nextPay=v("s_nextPay");S.payFreq=v("s_payFreq");S.payAmt=num(v("s_payAmt"));S.cushion=num(v("s_cushion"));persist();toast(t("save")+" ✓");render();break;}
+  case "backup":{const blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const u=URL.createObjectURL(blob);const e=document.createElement("a");e.href=u;e.download="velmorine-budget-backup-"+T+".json";document.body.appendChild(e);e.click();e.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);break;}
+  case "move":{if(!/^https?:/.test(location.protocol)){toast(t("move_file"));break;}modal={type:"move"};render();pack(S).then(p=>{modal.link=location.origin+location.pathname+"#d="+p;const el=$("m_link");if(el)el.value=modal.link;});break;}
+  case "copyLink":{const el=$("m_link");if(el){el.select();(navigator.clipboard?navigator.clipboard.writeText(el.value):Promise.reject()).then(()=>toast(t("copied")),()=>{document.execCommand("copy");toast(t("copied"));});}break;}
+  case "doImport":{if(pendingImport){S=migrate(pendingImport);pendingImport=null;persist();toast(t("restored"));}modal=null;render();break;}
+  case "unlockOpen":modal={type:"unlock"};render();break;
+  case "unlock":tryUnlock(v("s_code"));break;
+  case "unlockModal":tryUnlock(v("m_code"));break;
+  case "reset":modal={type:"reset"};render();break;
+  case "doReset":{const lang=S.lang,un=S.unlocked;S=blank();S.lang=lang;S.cur=guessCur(lang);S.unlocked=un;persist();modal=null;onboardStep=0;view="today";render();break;}
+  case "example":loadExample();render();break;
+  case "exKeep":S.exHide=true;persist();render();break;
+  case "clearExample":{const lang=S.lang,cur=S.cur,theme=S.theme,un=S.unlocked;S=blank();Object.assign(S,{lang,cur,theme,unlocked:un});persist();onboardStep=1;render();break;}
+  case "finish":saveOb();S.onboarded=true;persist();render();break;
+  case "mMonth":yearMode=false;render();break;
+  case "mYear":yearMode=true;monthOff=0;render();break;
+  case "close":case "bg":if(modal&&modal.type!=="payday"){modal=null;render();}break;
+  }
+}
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&S.onboarded){e.preventDefault();act("qa");return;}
+  if(e.key==="Escape"&&modal&&modal.type!=="payday"){modal=null;render();}});
+(async()=>{if(location.hash.startsWith("#d=")){try{pendingImport=await unpack(location.hash.slice(3));if(pendingImport.v===1)modal={type:"import"};}catch(e){}history.replaceState(null,"",location.pathname);}
+  render();})();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+<style>
+.h2row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}.h2row h2{margin:0}
+.help{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--soft);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.help.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.helpnote{background:var(--accent-soft);border-radius:12px;padding:10px 12px;font-size:14px;margin:-4px 0 12px;color:var(--ink)}
+.item.click{cursor:pointer}.item.click:hover{background:var(--bg)}
+.check{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;color:var(--accent-ink);font-weight:700;flex:none}
+.check.on{background:var(--good);border-color:var(--good);color:#fff}
+.task.done b{text-decoration:line-through;color:var(--soft)}
+.cb{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14px;cursor:pointer}.cb input{margin-top:3px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.swc{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer}.swc.on{border-color:var(--ink)}
+.kbd{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--soft)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.exb{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:8px;vertical-align:middle}
+.msgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:14px}
+.ms{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;opacity:.55}
+.ms.on{opacity:1;background:var(--accent-soft);border-color:var(--accent)}.ms .star{font-size:22px;color:var(--accent)}.ms small{color:var(--soft)}
+.yr{display:flex;flex-direction:column;gap:8px}.yrow{display:grid;grid-template-columns:44px 1fr 90px;grid-template-rows:auto auto;column-gap:10px;align-items:center}
+.ybar{grid-column:2}.ym{grid-column:1;grid-row:1/3;font-size:13px;color:var(--soft)}.yv{grid-column:3;grid-row:1/3;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.ybar{height:12px;border-radius:6px;background:var(--bg);display:flex;overflow:hidden}.ybar.thin{height:5px;margin-top:3px}.ybar i{display:block;height:100%}
+.moregrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 8px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.mbtn svg{width:24px;height:24px}
+.qalist{margin-top:10px}.item.qa{border:0;background:none;text-align:left;width:100%;cursor:pointer;padding:11px 10px;border-radius:10px;font-size:15px}.item.qa:hover,.item.qa.first{background:var(--accent-soft)}
+.cal .d .bd{display:none}
+@media (max-width:860px){.cal .d .bd{display:block;width:6px;height:6px;border-radius:50%;background:var(--warn)}.yrow{grid-template-columns:36px 1fr 70px}.exb{display:flex;justify-content:center;margin:6px 0 0}.top .tools .chip:first-child{display:none}}
+</style>
+</body>
+</html>
