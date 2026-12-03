@@ -1,5 +1,5 @@
 // Velmorine Calm Budget: offline cache. Data never leaves the device.
-const CACHE = "calm-budget-v2";
+const CACHE = "calm-budget-v3";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
